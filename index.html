@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eigenbit Labs: ML, LLM, digital design and IoT engineering</title>
-<meta name="description" content="Eigenbit Labs is the engineering studio of Naeem Ullah, an electrical engineer building machine learning models and LLM apps for communication systems, plus Verilog designs and ESP32 IoT devices.">
+<meta name="description" content="Naeem Ullah builds machine learning models and LLM apps for communication systems, plus Verilog designs and ESP32 IoT devices.">
 <meta name="theme-color" content="#0F3B3E">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Eigenbit Labs: ML and LLM engineering for communication systems">
-<meta property="og:description" content="Machine learning models, LLM apps, digital design and IoT, tested in simulation and documented.">
+<meta property="og:title" content="Eigenbit Labs: Naeem Ullah, ML and LLM engineer">
+<meta property="og:description" content="ML models and LLM apps for communication systems, plus digital design and IoT.">
 <meta property="og:image" content="https://naeem5435.github.io/eigenbitlabs/assets/og.png">
 <meta property="og:url" content="https://naeem5435.github.io/eigenbitlabs/">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,7 +51,7 @@ nav a:hover{color:#fff}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,88px) clamp(64px,8vw,104px)}
-.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04;font-weight:700;max-width:15ch}
+.hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.04;font-weight:700;max-width:16ch}
 .hero .lead{color:var(--soft);font-size:19px;max-width:44ch;margin-top:24px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid transparent}
@@ -123,6 +123,7 @@ dl.facts dd{margin:4px 0 0;color:var(--muted)}
 .contact .intro{color:var(--soft)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .links .btn.ghost{min-height:48px}
+.contact .mail{margin-top:18px;font-size:17px}.contact .mail a{color:#fff}
 .contact .later{margin-top:20px;color:var(--soft);font-size:15px;max-width:62ch}
 footer{background:var(--teal);color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-block:24px}
@@ -167,11 +168,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 
   <div class="wrap hero" id="top">
     <div>
-      <h1>ML and LLM engineering for communication systems</h1>
-      <p class="lead">I'm Naeem Ullah, an electrical engineer. I build machine learning models and LLM apps, and the digital logic and IoT devices they run on. Every project is tested in simulation and handed over with documentation.</p>
+      <h1>I build ML and LLM tools for communication systems</h1>
+      <p class="lead">Hi, I'm Naeem, an electrical engineer doing my Master's in Information and Communication Engineering at Tianjin University. Most days I'm training models on radio signals or hooking LLMs up to stacks of documents. I started out on FPGAs and ESP32 boards, so I'm just as happy writing the Verilog or the firmware.</p>
       <div class="actions">
-        <a class="btn solid" href="#services">See services</a>
-        <a class="btn ghost" href="#contact">Get in touch</a>
+        <a class="btn solid" href="#services">What I can help with</a>
+        <a class="btn ghost" href="mailto:naeemullahullah29@gmail.com">Email me</a>
       </div>
     </div>
 
@@ -194,9 +195,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
         <circle id="origin" cx="200" cy="200" r="7" fill="#E07A3F"/>
       </svg>
       <figcaption>
-        These dots are noisy signal samples. The copper arrow is their main eigenvector, found with PCA: the direction in which the data spreads most.
+        Each dot is a noisy radio sample. The orange arrow points the way they spread out the most. In maths that direction is called an eigenvector, and it's where the name Eigenbit comes from.
         <span class="readout" id="pca-out" aria-live="polite"></span>
-        <span class="row"><button type="button" id="resample">Draw a new sample</button></span>
+        <span class="row"><button type="button" id="resample">Try another batch</button></span>
       </figcaption>
     </figure>
   </div>
@@ -205,73 +206,77 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 <main>
   <section id="services">
     <div class="wrap">
-      <h2>Services</h2>
-      <p class="intro">Machine learning and LLMs come first. Digital design and IoT cover the hardware side, so a model can go all the way down to logic or a device.</p>
+      <h2>What I work on</h2>
+      <p class="intro">Most of my time goes into machine learning and LLMs. The hardware side comes in handy when a model has to end up on a chip or a small device.</p>
 
       <div class="svc-lead">
         <h3>Machine learning and LLMs</h3>
-        <p class="note">My main work, with a focus on communication systems.</p>
+        <p class="note">This is my main work, and a lot of it involves wireless data.</p>
         <ul class="ticks">
-          <li>LLM apps and document chatbots that answer from your files and show their sources</li>
-          <li>Machine learning models trained and evaluated on your data</li>
-          <li>ML on signal data: I/Q samples, channels and spectrum</li>
-          <li>Reproducing the results of published papers in Python or MATLAB</li>
-          <li>Evaluation reports that state how a model was measured and where it fails</li>
+          <li>Chatbots that answer questions from your own documents and show where each answer came from</li>
+          <li>Models trained on your data, with an honest report on how well they actually work</li>
+          <li>ML for radio signals: I/Q samples, channels and spectrum</li>
+          <li>Reproducing the results of a research paper in Python or MATLAB</li>
         </ul>
       </div>
 
       <div class="svc-pair">
         <div class="svc">
           <h3>Digital design</h3>
-          <p class="note">RTL that is verified before it ships.</p>
+          <p class="note">I write the testbench alongside the design.</p>
           <ul class="ticks">
             <li>Verilog and SystemVerilog modules and state machines</li>
-            <li>Self-checking testbenches with waveforms</li>
-            <li>FPGA designs verified in simulation</li>
-            <li>RISC-V experiments and small cores</li>
+            <li>Testbenches that check the results for you</li>
+            <li>FPGA designs, tested in simulation first</li>
+            <li>RISC-V experiments</li>
           </ul>
         </div>
         <div class="svc">
           <h3>IoT</h3>
-          <p class="note">Connected devices and the dashboards that read them.</p>
+          <p class="note">Small devices that collect data and send it somewhere useful.</p>
           <ul class="ticks">
             <li>ESP32 and Arduino firmware</li>
-            <li>Sensors, Wi-Fi and MQTT</li>
-            <li>Live data dashboards</li>
-            <li>Raspberry Pi edge apps</li>
-            <li>PCB design when a project needs its own board</li>
+            <li>Sensors over Wi-Fi and MQTT</li>
+            <li>Live dashboards for your data</li>
+            <li>Raspberry Pi projects</li>
+            <li>A custom PCB when the project needs one</li>
           </ul>
         </div>
       </div>
 
-      <p class="svc-support"><b>Research and technical writing</b> supports every project: engineering reports, documentation and white papers for businesses and research teams.</p>
+      <p class="svc-support"><b>Writing.</b> I also write technical reports, documentation and white papers. Every project I deliver comes with a short write-up anyway.</p>
     </div>
   </section>
 
   <section class="projects" id="projects">
     <div class="wrap">
-      <h2>Demonstration projects</h2>
-      <p class="intro">Each one is built to show the method, not for a client. The code and a short report go up here as each project is finished.</p>
+      <h2>Things I'm building</h2>
+      <p class="intro">These are my own projects, so there's no client work here. I'll add the code and a short write-up to each one as I finish it.</p>
 
       <div class="plist">
         <article class="proj">
-          <div><h3>Modulation classification from raw I/Q samples</h3><p>A 1D CNN that recognises modulation types under noise and fading, trained on synthetic data.</p></div>
-          <p class="tools">Python, PyTorch<small>Machine learning</small></p>
+          <div><h3>Greenhouse monitoring system</h3><p>Keeps track of conditions inside a greenhouse and shows the readings on a live dashboard.</p></div>
+          <p class="tools">ESP32, sensors<small>IoT</small></p>
           <span class="status">In progress</span>
         </article>
         <article class="proj">
-          <div><h3>Assistant for telecom standards</h3><p>An LLM assistant that answers questions from 3GPP specifications and cites the section it used.</p></div>
+          <div><h3>Home automation</h3><p>Control the lights and appliances at home from your phone.</p></div>
+          <p class="tools">ESP32, Wi-Fi<small>IoT</small></p>
+          <span class="status">In progress</span>
+        </article>
+        <article class="proj">
+          <div><h3>Chat with your documents</h3><p>Upload a few PDFs and ask questions. Each answer shows the page it came from.</p></div>
           <p class="tools">Python, RAG<small>LLMs</small></p>
           <span class="status">In progress</span>
         </article>
         <article class="proj">
-          <div><h3>FIR filter in SystemVerilog</h3><p>A pipelined filter with a self-checking testbench, compared against a Python reference model.</p></div>
-          <p class="tools">SystemVerilog, Python<small>Digital design</small></p>
+          <div><h3>Radio signal classifier</h3><p>A neural network that tells modulation types apart from raw I/Q samples, even when the signal is noisy.</p></div>
+          <p class="tools">Python, PyTorch<small>Machine learning</small></p>
           <span class="status">In progress</span>
         </article>
         <article class="proj">
-          <div><h3>ESP32 sensor node with a live dashboard</h3><p>Temperature and light readings sent over MQTT to a web dashboard, simulated in Wokwi.</p></div>
-          <p class="tools">C++, MQTT<small>IoT</small></p>
+          <div><h3>A small RISC-V CPU</h3><p>A basic 32-bit RISC-V core in SystemVerilog that runs short test programs in simulation.</p></div>
+          <p class="tools">SystemVerilog<small>Digital design</small></p>
           <span class="status">In progress</span>
         </article>
       </div>
@@ -280,28 +285,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 
   <section id="process">
     <div class="wrap">
-      <h2>How a project works</h2>
-      <p class="intro">Fixed scope, steady updates, and a clear record of what was tested.</p>
+      <h2>How we'd work together</h2>
+      <p class="intro">We agree on everything in writing before I start.</p>
       <ol class="steps">
-        <li><h3>Scope</h3><p>You describe the problem. I reply with a written scope, a fixed price and milestones.</p></li>
-        <li><h3>Build</h3><p>I build and test in simulation, and share progress at each milestone.</p></li>
-        <li><h3>Report</h3><p>A short report says what was simulated, what was measured, and what still needs testing on hardware.</p></li>
-        <li><h3>Handover</h3><p>You get the code, the documentation and a call to walk through it.</p></li>
+        <li><h3>Talk it through</h3><p>Tell me what you need. I'll send back a short plan, a fixed price and milestones.</p></li>
+        <li><h3>I build it</h3><p>You'll hear from me at every milestone, so you always know where things stand.</p></li>
+        <li><h3>Straight answers</h3><p>I'll tell you exactly what I tested in simulation and what still needs a test on real hardware.</p></li>
+        <li><h3>Handover</h3><p>You get the code and notes on how it works. If you'd like a call to go through it, that's included.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="about" id="about">
     <div class="wrap">
-      <h2>About</h2>
+      <h2>About me</h2>
       <div class="about-grid">
         <div class="story">
-          <p>I'm Naeem Ullah, an electrical engineer completing a Master's in Information and Communication Engineering at Tianjin University. My current work is machine learning and LLMs for communication systems.</p>
-          <p>Before that I worked on digital design and IoT projects with FPGA boards, ESP32, Arduino and Raspberry Pi, and designed PCBs during an internship.</p>
-          <p>Eigenbit Labs is the name I work under. Eigenvectors sit underneath both PCA in machine learning and MIMO in wireless, and bits are what digital logic and IoT devices move.</p>
+          <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research is on machine learning and LLMs for wireless systems.</p>
+          <p>Before the Master's I spent most of my time building things. I did digital design on FPGA boards, made IoT gadgets with ESP32, Arduino and Raspberry Pi, and designed PCBs during an internship. I still like projects where the software has to meet real hardware.</p>
+          <p>Why Eigenbit? Eigenvectors keep turning up in my work, in PCA for machine learning and in MIMO for wireless. The bits are what everything else runs on.</p>
         </div>
         <dl class="facts">
-          <div><dt>Machine learning</dt><dd>Python, deep learning, LLMs and RAG, MATLAB</dd></div>
+          <div><dt>Machine learning</dt><dd>Python, PyTorch, deep learning, LLMs and RAG, MATLAB</dd></div>
           <div><dt>Digital design</dt><dd>Verilog, SystemVerilog, RISC-V, FPGA boards</dd></div>
           <div><dt>Embedded and IoT</dt><dd>C and C++, FreeRTOS, ESP32, Arduino, Raspberry Pi</dd></div>
           <div><dt>Hardware design</dt><dd>Altium Designer</dd></div>
@@ -313,20 +318,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2>Work with me</h2>
-      <p class="intro">Have a model to train, an LLM app to build, RTL to verify or a device to connect? Send a short description of the problem and what done looks like.</p>
+      <h2>Let's talk</h2>
+      <p class="intro">Got a model to train, an LLM app in mind, some Verilog to check or a device to build? Send me a few lines about it and I'll get back to you.</p>
       <div class="links">
+        <a class="btn solid" href="mailto:naeemullahullah29@gmail.com">Email me</a>
         <a class="btn ghost" href="https://github.com/Naeem5435">GitHub</a>
       </div>
-      <p class="later">Upwork and Fiverr profiles are being set up. Their links will appear here.</p>
+      <p class="mail"><a href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a></p>
+      <p class="later">I'll be on Upwork and Fiverr soon as well.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Eigenbit Labs, Naeem Ullah</span>
-    <span>Demonstration projects are labelled as such.</span>
+    <span>&copy; 2026 Naeem Ullah, Eigenbit Labs</span>
+    <span>Projects on this site are my own work, not client projects.</span>
   </div>
 </footer>
 
