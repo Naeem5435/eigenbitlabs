@@ -3,434 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eigenbit Labs: machine learning, LLMs, reinforcement learning, digital design and IoT</title>
-<meta name="description" content="Naeem Ullah builds machine learning models, LLM apps and deep reinforcement learning agents, plus Verilog designs and ESP32 IoT devices.">
-<meta name="theme-color" content="#172331">
+<title>Eigenbit Labs: machine learning, LLMs and embedded engineering</title>
+<meta name="description" content="Eigenbit Labs is the engineering studio of Naeem Ullah: machine learning, LLM apps and reinforcement learning, plus embedded systems, IoT, PCB design, FPGA and signal processing.">
+<meta name="theme-color" content="#0B1626">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Eigenbit Labs: Naeem Ullah, ML and LLM engineer">
-<meta property="og:description" content="Machine learning, LLM apps and deep reinforcement learning, plus digital design and IoT.">
+<meta property="og:title" content="Eigenbit Labs: machine learning, LLMs and embedded engineering">
+<meta property="og:description" content="Machine learning, LLM apps and RL agents, with the hardware skills to put them on real devices.">
 <meta property="og:image" content="https://naeem5435.github.io/eigenbitlabs/assets/og.png">
 <meta property="og:url" content="https://naeem5435.github.io/eigenbitlabs/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#F5F7F2;--sheet:#FFFFFF;--ink:#172331;--ink2:#24364A;--muted:#4A5866;--rule:#D9E0DA;
-  --screen:#0D1417;
-  --ch1:#F5C518;--ch2:#22B8CF;--ch3:#E8478B;--ch2-ink:#0A7488;
-  --wrap:1120px;--pad:max(22px,5vw);
-  --grid-minor:rgba(23,80,110,.055);--grid-major:rgba(23,80,110,.10);
-  color-scheme:light;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:400 17px/1.62 'IBM Plex Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;
-  background-color:var(--paper);
-  background-image:
-    linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
-    linear-gradient(var(--grid-minor) 1px,transparent 1px),linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;margin:0;letter-spacing:-.015em}
-h2{font-size:clamp(28px,3.5vw,42px);line-height:1.08;font-weight:800}
-h3{font-size:21px;line-height:1.2;font-weight:700}
-p{margin:0}
-a{color:var(--ch2-ink);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ch2);outline-offset:3px;border-radius:4px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
-section{padding-block:clamp(64px,9vw,112px)}
-.intro{max-width:60ch;color:var(--muted);margin-top:14px}
-
-/* header */
-.bar{display:flex;align-items:center;justify-content:space-between;gap:14px 32px;flex-wrap:wrap;padding-block:20px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:800 21px/1 Archivo,sans-serif;font-stretch:112%}
-.brand img{width:38px;height:38px;display:block}
-.brand b{font-weight:500;color:var(--muted)}
-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 26px}
-nav a{color:var(--ink);text-decoration:none;font-size:16px;padding-block:6px;display:inline-block;border-bottom:2px solid transparent}
-nav a:hover{border-bottom-color:var(--ch1)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(36px,6vw,80px) clamp(64px,8vw,104px)}
-.hero h1{font-size:clamp(34px,3.9vw,54px);line-height:1.04;font-weight:800;max-width:15ch;overflow-wrap:break-word}
-.hero .lead{color:var(--muted);font-size:19px;max-width:46ch;margin-top:24px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font:600 16px/1 'IBM Plex Sans',sans-serif;text-decoration:none;cursor:pointer;border:2px solid var(--ink)}
-.btn.solid{background:var(--ink);color:#fff}
-.btn.solid:hover{background:var(--ink2);border-color:var(--ink2)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--sheet)}
-
-/* scope screen */
-.scope{margin:0;background:#1B272D;border-radius:14px;padding:14px;box-shadow:0 18px 40px -22px rgba(13,20,23,.55)}
-.scope svg{width:100%;height:auto;display:block;background:var(--screen);border-radius:6px}
-.meas{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 6px 4px;font:500 14px/1.3 'IBM Plex Mono',monospace;color:#9FB2B8;min-height:2.6em}
-.meas b{font-weight:500}
-.meas .m1 b{color:var(--ch1)}.meas .m2 b{color:var(--ch2)}.meas .m3 b{color:var(--ch3)}
-.scope-cap{margin-top:16px;color:var(--muted);font-size:15px;max-width:54ch}
-.scope-cap button{display:block;margin-top:14px;min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font:600 15px/1 'IBM Plex Sans',sans-serif;cursor:pointer}
-.scope-cap button:hover{background:var(--ch1);border-color:var(--ch1)}
-#dots circle{fill:var(--ch1);opacity:0;transition:opacity .5s ease}
-#ell,#vec{transition:stroke-dashoffset .9s ease .35s}
-#ell{stroke-dasharray:1;stroke-dashoffset:1}
-#vec{stroke-dasharray:1;stroke-dashoffset:1}
-#head,#origin{opacity:0;transition:opacity .3s ease 1.1s}
-.drawn #dots circle{opacity:.62}
-.drawn #ell,.drawn #vec{stroke-dashoffset:0}
-.drawn #head,.drawn #origin{opacity:1}
-
-/* channel colour keys: the same three colours mark services and projects */
-.chip{display:inline-flex;align-items:center;gap:8px;font:500 13px/1 'IBM Plex Mono',monospace;color:var(--ink)}
-.chip::before{content:'';width:14px;height:14px;border-radius:3px;background:var(--c)}
-.k1{--c:var(--ch1)}.k2{--c:var(--ch2)}.k3{--c:var(--ch3)}
-
-/* services */
-.chans{margin-top:44px;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.chan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px 48px;padding:32px clamp(20px,3vw,40px) 32px calc(clamp(20px,3vw,40px) + 6px);border-top:1px solid var(--rule);box-shadow:inset 6px 0 0 var(--c)}
-.chan:first-child{border-top:0}
-.chan h3{margin-top:12px}
-.chan.main h3{font-size:27px}
-.chan .note{color:var(--muted);margin-top:8px;max-width:38ch}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{padding:11px 0;border-bottom:1px dashed var(--rule)}
-.rows li:first-child{padding-top:2px}
-.rows li:last-child{border-bottom:0}
-.svc-support{margin-top:24px;color:var(--muted);max-width:70ch}
-.svc-support strong{color:var(--ink);font-weight:600}
-
-/* projects */
-.plist{margin-top:40px;border-top:2px solid var(--ink)}
-.proj{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) auto;gap:10px 40px;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}
-.proj h3{font-size:20px}
-.proj h3 a{color:inherit}
-.proj p{color:var(--muted);margin-top:6px;max-width:58ch}
-.proj .tools{font-size:15px;padding-top:2px;margin-top:0}
-.proj .tools .chip{display:flex;margin-bottom:8px}
-.status{justify-self:end;white-space:nowrap;font:500 13px/1 'IBM Plex Mono',monospace;color:var(--muted);display:inline-flex;align-items:center;gap:8px;padding-top:6px}
-.status::before{content:'';width:9px;height:9px;border-radius:50%;border:2px solid var(--muted)}
-.status.done{color:var(--ink)}
-.status.done::before{background:var(--ch2);border-color:var(--ch2)}
-
-/* process: a dashed timebase with four markers */
-ol.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding-top:46px}
-ol.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;font:500 14px/1 'IBM Plex Mono',monospace;z-index:1}
-ol.steps li::after{content:'';position:absolute;top:14px;left:0;right:-32px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px)}
-ol.steps li:last-child::after{right:0}
-ol.steps h3{font-size:20px}
-ol.steps p{color:var(--muted);margin-top:8px}
-
-/* about */
-.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:clamp(24px,4vw,48px)}
-.about-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);margin-top:28px}
-.about-grid p+p{margin-top:16px}
-.story{max-width:62ch}
-dl.facts{margin:0}
-dl.facts div{padding:12px 0;border-bottom:1px dashed var(--rule)}
-dl.facts div:first-child{padding-top:0}
-dl.facts div:last-child{border-bottom:0}
-dl.facts dt{font-weight:600}
-dl.facts dd{margin:2px 0 0;color:var(--muted)}
-
-/* contact */
-.contact{background-color:var(--ink);color:#fff;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:24px 24px}
-.contact .intro{color:#C3CDD6}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.contact .btn.solid{background:var(--ch1);border-color:var(--ch1);color:var(--ink)}
-.contact .btn.solid:hover{background:#FFD43B;border-color:#FFD43B}
-.contact .btn.ghost{border-color:rgba(255,255,255,.6);color:#fff}
-.contact .btn.ghost:hover{background:rgba(255,255,255,.08)}
-.contact .mail{margin-top:18px;font:500 16px/1.4 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
-.contact .mail a{color:#fff}
-.contact .later{margin-top:14px;color:#C3CDD6;font-size:15px}
-footer{background:var(--ink);color:#AEB9C3;font-size:14px;border-top:1px solid #2C3D50}
-footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-block:24px}
-
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .hero h1{font-size:clamp(28px,8.2vw,50px)}
-  .chan{grid-template-columns:1fr}
-  .proj{grid-template-columns:1fr;gap:8px}
-  .status{justify-self:start}
-  ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  ol.steps li::after{right:0}
-  .about-grid{grid-template-columns:1fr}
-}
-@media (max-width:620px){
-  body{font-size:16px}
-  ol.steps{grid-template-columns:1fr}
-  nav ul{gap:0 18px}
-  .scope{padding:10px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header>
+<header class="site-header" id="header">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Eigenbit Labs, back to top"><img src="assets/mark.svg" alt="" width="38" height="38"><span>Eigenbit <b>Labs</b></span></a>
-    <nav aria-label="Sections">
+    <a class="brand" href="#top" aria-label="Eigenbit Labs, back to top">
+      <img src="assets/mark.svg" alt="" width="36" height="36"><span>Eigenbit <b>Labs</b></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>Menu
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#process">How it works</a></li>
+        <li><a href="#process">How we work</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
+      <a class="btn btn-accent nav-cta" href="#contact">Start a project</a>
     </nav>
-  </div>
-
-  <div class="wrap hero" id="top">
-    <div>
-      <h1>I build machine learning models, LLM apps and RL agents</h1>
-      <p class="lead">Hi, I'm Naeem, an electrical engineer doing my Master's in Information and Communication Engineering at Tianjin University. I work on machine learning, LLMs and deep reinforcement learning, and a lot of my research uses wireless data. I started out on FPGAs and ESP32 boards, so I'm just as happy writing the Verilog or the firmware.</p>
-      <div class="actions">
-        <a class="btn solid" href="#services">What I can help with</a>
-        <a class="btn ghost" href="mailto:naeemullahullah29@gmail.com">Email me</a>
-      </div>
-    </div>
-
-    <div>
-      <figure class="scope">
-        <svg id="pca" viewBox="0 0 400 400" role="img" aria-labelledby="pca-title">
-          <title id="pca-title">Noisy signal samples with their main eigenvector</title>
-          <defs>
-            <pattern id="div" width="44" height="44" patternUnits="userSpaceOnUse" x="24" y="24">
-              <path d="M44 0V44M0 44H44" fill="none" stroke="#2A4047" stroke-width="1" stroke-dasharray="2 4"/>
-            </pattern>
-            <marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E8478B"/></marker>
-          </defs>
-          <rect x="24" y="24" width="352" height="352" fill="url(#div)" stroke="#2E454C"/>
-          <g stroke="#3A565E" stroke-width="1.2">
-            <line x1="200" y1="24" x2="200" y2="376"/>
-            <line x1="24" y1="200" x2="376" y2="200"/>
-          </g>
-          <text x="362" y="190" fill="#7E9298" font-family="IBM Plex Mono, monospace" font-size="14">I</text>
-          <text x="208" y="42" fill="#7E9298" font-family="IBM Plex Mono, monospace" font-size="14">Q</text>
-          <g id="dots"></g>
-          <ellipse id="ell" pathLength="1" cx="200" cy="200" rx="104" ry="31" transform="rotate(-43 200 200)" fill="none" stroke="#22B8CF" stroke-width="2.6"/>
-          <line id="vec" pathLength="1" x1="200" y1="200" x2="276" y2="129" stroke="#E8478B" stroke-width="4.5" stroke-linecap="round"/>
-          <line id="head" x1="270" y1="135" x2="276" y2="129" stroke="#E8478B" stroke-width="4.5" marker-end="url(#tip)"/>
-          <circle id="origin" cx="200" cy="200" r="6" fill="#E8478B"/>
-        </svg>
-        <div class="meas" id="pca-out" role="status"></div>
-      </figure>
-      <p class="scope-cap">Each yellow dot is a noisy radio sample. The pink arrow points the way they spread out the most. In maths that direction is called an eigenvector, and it's where the name Eigenbit comes from.
-        <button type="button" id="resample">Try another batch</button></p>
-    </div>
   </div>
 </header>
 
-<main>
-  <section id="services">
-    <div class="wrap">
-      <h2>What I work on</h2>
-      <p class="intro">Most of my time goes into machine learning, LLMs and reinforcement learning. The hardware side comes in handy when a model has to end up on a chip or a small device.</p>
+<main id="main">
+  <section class="hero dark" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">Machine learning and LLM engineering, with the hardware skills to match</h1>
+        <p class="lead">Eigenbit Labs is the studio of Naeem Ullah, an electrical engineer doing a Master's in Information and Communication Engineering at Tianjin University. I build ML models, LLM apps and RL agents, and I can take them down to FPGAs, circuit boards and ESP32 devices.</p>
+        <div class="actions">
+          <a class="btn btn-accent" href="#projects">See projects</a>
+          <a class="btn btn-outline-light" href="mailto:naeemullahullah29@gmail.com">Email me</a>
+        </div>
+      </div>
 
-      <div class="chans">
-        <div class="chan main k1">
-          <div>
-            <span class="chip k1">CH1</span>
-            <h3>Machine learning, LLMs and RL</h3>
-            <p class="note">This is my main work.</p>
-          </div>
-          <ul class="rows">
-            <li>Machine learning models trained on your data, with an honest report on how well they actually work</li>
-            <li>LLM apps, like chatbots that answer from your own documents and show where each answer came from</li>
-            <li>Deep reinforcement learning agents that learn to make decisions in a simulated environment</li>
-            <li>ML on signal and wireless data</li>
-            <li>Reproducing the results of a research paper in Python or MATLAB</li>
-          </ul>
+      <figure class="scope">
+        <div class="scope-screen">
+          <svg id="pca" viewBox="0 0 400 400" role="img" aria-labelledby="pca-title">
+            <title id="pca-title">Noisy signal samples with their main eigenvector</title>
+            <defs>
+              <pattern id="div" width="44" height="44" patternUnits="userSpaceOnUse" x="24" y="24">
+                <path d="M44 0V44M0 44H44" fill="none" stroke="#1E3350" stroke-width="1" stroke-dasharray="2 4"/>
+              </pattern>
+              <marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F5C518"/></marker>
+            </defs>
+            <rect x="24" y="24" width="352" height="352" fill="url(#div)" stroke="#22395A"/>
+            <g stroke="#2A4466" stroke-width="1.2">
+              <line x1="200" y1="24" x2="200" y2="376"/>
+              <line x1="24" y1="200" x2="376" y2="200"/>
+            </g>
+            <text x="362" y="190" fill="#7D93AE" font-family="IBM Plex Mono, monospace" font-size="14">I</text>
+            <text x="208" y="42" fill="#7D93AE" font-family="IBM Plex Mono, monospace" font-size="14">Q</text>
+            <g id="dots"></g>
+            <ellipse id="ell" pathLength="1" cx="200" cy="200" rx="104" ry="31" transform="rotate(-43 200 200)" fill="none" stroke="#2CC4DA" stroke-width="2.4"/>
+            <line id="vec" pathLength="1" x1="200" y1="200" x2="276" y2="129" stroke="#F5C518" stroke-width="4.5" stroke-linecap="round"/>
+            <line id="head" x1="270" y1="135" x2="276" y2="129" stroke="#F5C518" stroke-width="4.5" marker-end="url(#tip)"/>
+            <circle id="origin" cx="200" cy="200" r="6" fill="#F5C518"/>
+          </svg>
+          <div class="readout" id="pca-out" role="status"></div>
         </div>
-        <div class="chan k2">
-          <div>
-            <span class="chip k2">CH2</span>
-            <h3>Digital design</h3>
-            <p class="note">I write the testbench alongside the design.</p>
-          </div>
-          <ul class="rows">
-            <li>Verilog and SystemVerilog modules and state machines</li>
-            <li>Testbenches that check the results for you</li>
-            <li>FPGA designs, tested in simulation first</li>
-            <li>RISC-V experiments</li>
+        <figcaption>
+          <p>Each dot is a noisy radio sample. The yellow arrow points where they spread out the most. That direction is an eigenvector, which is where the name Eigenbit comes from.</p>
+          <button type="button" class="btn btn-small btn-outline-light" id="resample">Try another batch</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">Services</h2>
+        <p>Machine learning and LLMs are the main work. The electronics side is there when a model has to run on a chip, a board or a small device.</p>
+      </div>
+
+      <div class="services">
+        <article class="service service-main">
+          <h3>AI, machine learning and LLM development</h3>
+          <p class="service-sum">Models and apps built on your data, with an honest report on how well they actually work.</p>
+          <ul>
+            <li>Machine learning and deep learning models trained and tested on your data</li>
+            <li>LLM apps, such as chatbots that answer from your documents and cite their sources</li>
+            <li>Deep reinforcement learning agents trained in simulated environments</li>
+            <li>Machine learning on signal and wireless data</li>
           </ul>
-        </div>
-        <div class="chan k3">
-          <div>
-            <span class="chip k3">CH3</span>
-            <h3>IoT</h3>
-            <p class="note">Small devices that collect data and send it somewhere useful.</p>
-          </div>
-          <ul class="rows">
-            <li>ESP32 and Arduino firmware</li>
+          <p class="tools">Python, PyTorch, scikit-learn, RAG, Ollama</p>
+        </article>
+
+        <article class="service">
+          <h3>Embedded systems and IoT</h3>
+          <ul>
+            <li>ESP32 and Arduino firmware in C and C++</li>
             <li>Sensors over Wi-Fi and MQTT, with live dashboards</li>
             <li>Raspberry Pi projects</li>
-            <li>A custom PCB when the project needs one</li>
           </ul>
-        </div>
-      </div>
+          <p class="tools">C, C++, FreeRTOS, ESP32</p>
+        </article>
 
-      <p class="svc-support"><strong>Writing.</strong> I also write technical reports, documentation and white papers. Every project I deliver comes with a short write-up anyway.</p>
+        <article class="service">
+          <h3>PCB and electronics design</h3>
+          <ul>
+            <li>Schematics and PCB layout in Altium Designer</li>
+            <li>Custom boards for sensor and IoT projects</li>
+          </ul>
+          <p class="tools">Altium Designer</p>
+        </article>
+
+        <article class="service">
+          <h3>Digital design and FPGA</h3>
+          <ul>
+            <li>Verilog and SystemVerilog modules and state machines</li>
+            <li>Self-checking testbenches</li>
+            <li>FPGA designs, tested in simulation first</li>
+          </ul>
+          <p class="tools">Verilog, SystemVerilog, RISC-V</p>
+        </article>
+
+        <article class="service">
+          <h3>MATLAB, wireless and signal processing</h3>
+          <ul>
+            <li>Simulations of wireless communication systems</li>
+            <li>Signal processing in MATLAB and Python</li>
+            <li>Reproducing the results of a research paper</li>
+          </ul>
+          <p class="tools">MATLAB, Python, 5G/6G research</p>
+        </article>
+
+        <article class="service">
+          <h3>Technical documentation and research support</h3>
+          <ul>
+            <li>Technical reports, documentation and white papers</li>
+            <li>Clear write-ups of methods and results</li>
+          </ul>
+          <p class="tools">Every project comes with a short write-up</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="projects" id="projects">
+  <section class="section section-alt" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
-      <h2>Things I'm building</h2>
-      <p class="intro">These are my own projects, so there's no client work here. I'll add the code and a short write-up to each one as I finish it.</p>
+      <div class="section-head">
+        <h2 id="projects-title">Projects</h2>
+        <p>These are my own projects, not client work. Each finished one has its code, tests and a write-up on GitHub.</p>
+      </div>
 
-      <div class="plist">
-        <article class="proj">
-          <div><h3><a href="https://github.com/Naeem5435/radio-signal-classifier">Radio signal classifier</a></h3><p>A small neural network that tells 8 modulation types apart from raw I/Q samples. It gets 97.5% right from 10 dB SNR up, against 83% for a classic feature-based method. Trains in half an hour on a laptop CPU.</p></div>
-          <p class="tools"><span class="chip k1">Machine learning</span>Python, PyTorch</p>
-          <span class="status done">Done</span>
+      <div class="featured">
+        <article class="project">
+          <a class="project-shot" href="https://github.com/Naeem5435/radio-signal-classifier" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/radio-accuracy.png" alt="" width="1040" height="598" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="meta"><span class="status status-done">Finished</span> Machine learning</p>
+            <h3><a href="https://github.com/Naeem5435/radio-signal-classifier">Radio signal classifier</a></h3>
+            <p>A small 1D neural network that tells 8 modulation types apart from raw I/Q samples. It trains in about half an hour on a laptop CPU.</p>
+            <p class="result">97.5% correct from 10 dB SNR up, against 83% for a classic feature-based method</p>
+            <p class="tools">Python, PyTorch</p>
+          </div>
         </article>
-        <article class="proj">
-          <div><h3>Chat with your documents</h3><p>Upload a few PDFs and ask questions. Each answer shows the page it came from.</p></div>
-          <p class="tools"><span class="chip k1">LLMs</span>Python, RAG</p>
-          <span class="status">In progress</span>
+
+        <article class="project">
+          <a class="project-shot" href="https://github.com/Naeem5435/doc-chat" tabindex="-1" aria-hidden="true">
+            <img src="assets/projects/docchat.jpg" alt="" width="1000" height="600" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="meta"><span class="status status-done">Finished</span> LLMs</p>
+            <h3><a href="https://github.com/Naeem5435/doc-chat">DocChat</a></h3>
+            <p>A private chat assistant that answers questions about your PDFs and Word files and cites the page for each answer. It runs on your own computer, so no files leave it.</p>
+            <p class="result">In a 29-question test its search found the right page for every question, and it refused all 6 that the documents couldn't answer</p>
+            <p class="tools">Python, FastAPI, Ollama, RAG</p>
+          </div>
         </article>
-        <article class="proj">
-          <div><h3>A small RISC-V CPU</h3><p>A basic 32-bit RISC-V core in SystemVerilog that runs short test programs in simulation.</p></div>
-          <p class="tools"><span class="chip k2">Digital design</span>SystemVerilog</p>
-          <span class="status">In progress</span>
+      </div>
+
+      <h3 class="subhead">In progress</h3>
+      <div class="upcoming">
+        <article class="mini">
+          <p class="meta"><span class="status">In progress</span> Digital design</p>
+          <h4>A small RISC-V CPU</h4>
+          <p>A 32-bit RISC-V core in SystemVerilog, built stage by stage and tested with short programs in simulation.</p>
         </article>
-        <article class="proj">
-          <div><h3>Greenhouse monitoring system</h3><p>Keeps track of conditions inside a greenhouse and shows the readings on a live dashboard.</p></div>
-          <p class="tools"><span class="chip k3">IoT</span>ESP32, sensors</p>
-          <span class="status">In progress</span>
+        <article class="mini">
+          <p class="meta"><span class="status">In progress</span> IoT</p>
+          <h4>Greenhouse monitoring</h4>
+          <p>Tracks conditions inside a greenhouse and shows the readings on a live dashboard.</p>
         </article>
-        <article class="proj">
-          <div><h3>Home automation</h3><p>Control the lights and appliances at home from your phone.</p></div>
-          <p class="tools"><span class="chip k3">IoT</span>ESP32, Wi-Fi</p>
-          <span class="status">In progress</span>
+        <article class="mini">
+          <p class="meta"><span class="status">In progress</span> IoT</p>
+          <h4>Home automation</h4>
+          <p>Controls lights and appliances at home from a phone.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="process">
+  <section class="section" id="process" aria-labelledby="process-title">
     <div class="wrap">
-      <h2>How we'd work together</h2>
-      <p class="intro">We agree on everything in writing before I start.</p>
+      <div class="section-head">
+        <h2 id="process-title">How we work together</h2>
+        <p>Everything is agreed in writing before work starts.</p>
+      </div>
       <ol class="steps">
-        <li><h3>Talk it through</h3><p>Tell me what you need. I'll send back a short plan, a fixed price and milestones.</p></li>
-        <li><h3>I build it</h3><p>You'll hear from me at every milestone, so you always know where things stand.</p></li>
-        <li><h3>Straight answers</h3><p>I'll tell you exactly what I tested in simulation and what still needs a test on real hardware.</p></li>
-        <li><h3>Handover</h3><p>You get the code and notes on how it works. If you'd like a call to go through it, that's included.</p></li>
+        <li><h3>Talk it through</h3><p>You tell me what you need. I send back a short plan, a fixed price and milestones.</p></li>
+        <li><h3>Build</h3><p>You hear from me at every milestone, so you always know where things stand.</p></li>
+        <li><h3>Straight answers</h3><p>I tell you exactly what was tested, and what still needs a test on real hardware.</p></li>
+        <li><h3>Handover</h3><p>You get the code and notes on how it works. A call to go through it is included.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="about" id="about">
-    <div class="wrap">
-      <div class="sheet">
-        <h2>About me</h2>
-        <div class="about-grid">
-          <div class="story">
-            <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research applies machine learning and LLMs to wireless systems. I've also built deep reinforcement learning agents.</p>
-            <p>Before the Master's I spent most of my time building things. I did digital design on FPGA boards, made IoT gadgets with ESP32, Arduino and Raspberry Pi, and designed PCBs during an internship. I still like projects where the software has to meet real hardware.</p>
-            <p>Why Eigenbit? Eigenvectors keep turning up in my work, in PCA for machine learning and in MIMO for wireless. The bits are what everything else runs on.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Machine learning</dt><dd>Python, PyTorch, scikit-learn, deep learning, MATLAB</dd></div>
-            <div><dt>LLMs</dt><dd>Retrieval-augmented generation (RAG) and document chatbots</dd></div>
-            <div><dt>Reinforcement learning</dt><dd>Deep reinforcement learning agents</dd></div>
-            <div><dt>Digital design</dt><dd>Verilog, SystemVerilog, RISC-V, FPGA boards</dd></div>
-            <div><dt>Embedded and IoT</dt><dd>C and C++, FreeRTOS, ESP32, Arduino, Raspberry Pi</dd></div>
-            <div><dt>Hardware design</dt><dd>Altium Designer</dd></div>
-            <div><dt>Research</dt><dd>Wireless communication and 5G/6G</dd></div>
-          </dl>
-        </div>
+  <section class="section section-alt" id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <img class="portrait" src="assets/naeem.jpg" alt="Naeem Ullah" width="560" height="739" loading="lazy">
+      <div class="about-text">
+        <h2 id="about-title">About me</h2>
+        <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research applies machine learning and LLMs to wireless systems. I've also built deep reinforcement learning agents.</p>
+        <p>Before the Master's I spent most of my time building things: digital design on FPGA boards, IoT devices with ESP32, Arduino and Raspberry Pi, and PCB design during an internship. I still like projects where the software has to meet real hardware.</p>
+        <p>Why Eigenbit? Eigenvectors keep turning up in my work, in PCA for machine learning and in MIMO for wireless. The bits are what everything else runs on.</p>
       </div>
+      <dl class="skills">
+        <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, deep learning, deep RL</dd></div>
+        <div><dt>LLMs</dt><dd>Retrieval-augmented generation, document chatbots</dd></div>
+        <div><dt>Embedded and IoT</dt><dd>C, C++, FreeRTOS, ESP32, Arduino, Raspberry Pi</dd></div>
+        <div><dt>Hardware</dt><dd>Altium Designer, Verilog, SystemVerilog, FPGA</dd></div>
+        <div><dt>Research</dt><dd>Wireless communication, 5G/6G, MATLAB</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let's talk</h2>
-      <p class="intro">Got a model to train, an LLM app or RL agent in mind, some Verilog to check or a device to build? Send me a few lines about it and I'll get back to you.</p>
-      <div class="links">
-        <a class="btn solid" href="mailto:naeemullahullah29@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://github.com/Naeem5435">GitHub</a>
+  <section class="section contact dark" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 id="contact-title">Start a project</h2>
+        <p class="lead">Send a few lines about what you need: the goal, any data or files you already have, and when you need it. I'll reply with questions or a short plan.</p>
       </div>
-      <p class="mail"><a href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a></p>
-      <p class="later">I'll be on Upwork and Fiverr soon as well.</p>
+      <div class="contact-card">
+        <a class="btn btn-accent btn-wide" href="mailto:naeemullahullah29@gmail.com">Email me</a>
+        <a class="contact-mail" href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a>
+        <a class="btn btn-outline-light btn-wide" href="https://github.com/Naeem5435">See my GitHub</a>
+        <p class="note">Upwork and Fiverr profiles are coming soon.</p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32"><span>Eigenbit <b>Labs</b></span></a>
+      <p>The engineering studio of Naeem Ullah.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <ul class="footer-links">
+      <li><a href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a></li>
+      <li><a href="https://github.com/Naeem5435">GitHub</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-base">
     <span>&copy; 2026 Naeem Ullah, Eigenbit Labs</span>
-    <span>Projects on this site are my own work, not client projects.</span>
+    <span>Projects shown are my own work, not client projects.</span>
   </div>
 </footer>
 
-<script>
-(() => {
-  const svg = document.getElementById('pca');
-  if (!svg) return;
-  const dots = svg.querySelector('#dots'), ell = svg.querySelector('#ell'), vec = svg.querySelector('#vec'),
-        head = svg.querySelector('#head'), origin = svg.querySelector('#origin'),
-        out = document.getElementById('pca-out'), btn = document.getElementById('resample');
-  const N = 260, S = 26, C0 = 200;
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
-  const X = x => C0 + x * S, Y = y => C0 - y * S;
-  const f = n => n.toFixed(1);
-
-  function draw(theta, s1, s2) {
-    const c = Math.cos(theta), s = Math.sin(theta), pts = [];
-    for (let i = 0; i < N; i++) { const a = gauss() * s1, b = gauss() * s2; pts.push([a * c - b * s, a * s + b * c]); }
-    let mx = 0, my = 0;
-    for (const [x, y] of pts) { mx += x; my += y; }
-    mx /= N; my /= N;
-    let sxx = 0, syy = 0, sxy = 0;
-    for (const [x, y] of pts) { const dx = x - mx, dy = y - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
-    sxx /= N - 1; syy /= N - 1; sxy /= N - 1;
-    const mid = (sxx + syy) / 2, d = Math.hypot((sxx - syy) / 2, sxy), l1 = mid + d, l2 = mid - d;
-    const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-
-    dots.innerHTML = pts.map(([x, y]) => `<circle cx="${f(X(x))}" cy="${f(Y(y))}" r="2.6"/>`).join('');
-    const cx = X(mx), cy = Y(my);
-    ell.setAttribute('cx', f(cx)); ell.setAttribute('cy', f(cy));
-    ell.setAttribute('rx', f(2 * Math.sqrt(l1) * S)); ell.setAttribute('ry', f(2 * Math.sqrt(l2) * S));
-    ell.setAttribute('transform', `rotate(${(-ang * 180 / Math.PI).toFixed(2)} ${f(cx)} ${f(cy)})`);
-    const L = 2 * Math.sqrt(l1), ex = X(mx + L * Math.cos(ang)), ey = Y(my + L * Math.sin(ang));
-    const ux = Math.cos(ang), uy = -Math.sin(ang);
-    vec.setAttribute('x1', f(cx)); vec.setAttribute('y1', f(cy)); vec.setAttribute('x2', f(ex)); vec.setAttribute('y2', f(ey));
-    head.setAttribute('x1', f(ex - ux * 6)); head.setAttribute('y1', f(ey - uy * 6)); head.setAttribute('x2', f(ex)); head.setAttribute('y2', f(ey));
-    origin.setAttribute('cx', f(cx)); origin.setAttribute('cy', f(cy));
-    const deg = ((ang * 180 / Math.PI) % 180 + 180) % 180;
-    out.innerHTML = `<span class="m1">samples <b>${N}</b></span><span class="m2">λ1 <b>${l1.toFixed(2)}</b></span><span class="m2">λ2 <b>${l2.toFixed(2)}</b></span><span class="m3">angle <b>${deg.toFixed(0)}°</b></span>`;
-    out.setAttribute('aria-label', `Largest eigenvalue ${l1.toFixed(2)}, smallest ${l2.toFixed(2)}, main axis at ${deg.toFixed(0)} degrees.`);
-  }
-
-  function show() {
-    svg.classList.remove('drawn');
-    void svg.getBoundingClientRect();
-    requestAnimationFrame(() => svg.classList.add('drawn'));
-  }
-
-  draw(0.76, 2.0, 0.6);
-  show();
-  btn.addEventListener('click', () => {
-    draw(rnd() * Math.PI, 1.6 + rnd() * 0.6, 0.45 + rnd() * 0.35);
-    show();
-  });
-})();
-</script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
