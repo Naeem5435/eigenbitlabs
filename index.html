@@ -48,7 +48,7 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 id="hero-title">Machine learning and LLM engineering, with the hardware skills to match</h1>
-        <p class="lead">Eigenbit Labs is the studio of Naeem Ullah, an electrical engineer doing a Master's in Information and Communication Engineering at Tianjin University. I build ML models, LLM apps and RL agents, and I can take them down to FPGAs, circuit boards and ESP32 devices.</p>
+        <p class="lead">Eigenbit Labs is the engineering studio of Naeem Ullah, an electrical engineer doing a Master's in Information and Communication Engineering at Tianjin University. I build ML models, LLM apps and RL agents, and I can run them on FPGAs, circuit boards and ESP32 devices.</p>
         <div class="actions">
           <a class="btn btn-accent" href="#projects">See projects</a>
           <a class="btn btn-outline-light" href="mailto:naeemullahullah29@gmail.com">Email me</a>
@@ -101,7 +101,7 @@
           <p class="service-sum">Models and apps built on your data, with an honest report on how well they actually work.</p>
           <ul>
             <li>Machine learning and deep learning models trained and tested on your data</li>
-            <li>LLM apps, such as chatbots that answer from your documents and cite their sources</li>
+            <li>LLM apps, such as chatbots that answer questions from your documents and cite their sources</li>
             <li>Deep reinforcement learning agents trained in simulated environments</li>
             <li>Machine learning on signal and wireless data</li>
           </ul>
@@ -131,7 +131,7 @@
           <h3>Digital design and FPGA</h3>
           <ul>
             <li>Verilog and SystemVerilog modules and state machines</li>
-            <li>Self-checking testbenches</li>
+            <li>Self-checking testbenches and UVM verification</li>
             <li>FPGA designs, tested in simulation first</li>
           </ul>
           <p class="tools">Verilog, SystemVerilog, RISC-V</p>
@@ -187,8 +187,8 @@
           <div class="project-body">
             <p class="meta"><span class="status status-done">Finished</span> LLMs</p>
             <h3><a href="https://github.com/Naeem5435/doc-chat">DocChat</a></h3>
-            <p>A private chat assistant that answers questions about your PDFs and Word files and cites the page for each answer. It runs on your own computer, so no files leave it.</p>
-            <p class="result">In a 29-question test its search found the right page for every question, and it refused all 6 that the documents couldn't answer</p>
+            <p>A private chat assistant for your PDF and Word files. It answers questions and cites the page for each answer. It runs on your own computer, so your files never leave it.</p>
+            <p class="result">Tested on 29 questions with known answers, 23 answerable and 6 not. It is scored on finding the right page and on refusing the 6 instead of guessing.</p>
             <p class="tools">Python, FastAPI, Ollama, RAG</p>
           </div>
         </article>
@@ -201,7 +201,7 @@
             <p class="meta"><span class="status status-done">Finished</span> Digital design</p>
             <h3><a href="https://github.com/Naeem5435/riscv-cpu">RISC-V CPU</a></h3>
             <p>A 32-bit RISC-V processor in SystemVerilog, built in two versions. One finishes every instruction in a single clock. The other is a five-stage pipeline: it passes results straight to the instructions that need them, waits a cycle after a load only when it has to, and throws away the wrong instructions after a taken branch.</p>
-            <p class="result">Both versions pass all 20 test programs in simulation, checked register by register against a reference model. The pipeline averages 1.2 to 1.5 cycles per instruction on the larger programs.</p>
+            <p class="result">Both versions pass all 20 test programs in simulation, checked register by register against a reference model. The pipeline averages 1.25 to 1.5 cycles per instruction on the larger programs.</p>
             <p class="tools">SystemVerilog, Icarus Verilog, Python</p>
           </div>
         </article>
@@ -257,7 +257,7 @@
         <h2 id="about-title">About me</h2>
         <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research applies machine learning and LLMs to wireless systems. I've also built deep reinforcement learning agents.</p>
         <p>Before the Master's I spent most of my time building things: digital design on FPGA boards, IoT devices with ESP32, Arduino and Raspberry Pi, and PCB design during an internship. I still like projects where the software has to meet real hardware.</p>
-        <p>Why Eigenbit? Eigenvectors keep turning up in my work, in PCA for machine learning and in MIMO for wireless. The bits are what everything else runs on.</p>
+        <p>Why Eigenbit? Eigenvectors keep coming up in my work, in PCA for machine learning and in MIMO for wireless. Bits are what every system runs on.</p>
       </div>
       <dl class="skills">
         <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, deep learning, deep RL</dd></div>
