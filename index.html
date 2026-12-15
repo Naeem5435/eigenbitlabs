@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eigenbit Labs: machine learning, LLMs and embedded engineering</title>
-<meta name="description" content="Eigenbit Labs is the engineering studio of Naeem Ullah: machine learning, LLM apps and reinforcement learning, plus embedded systems, IoT, PCB design, FPGA and signal processing.">
+<meta name="description" content="Eigenbit Labs is the engineering studio of Naeem Ullah: machine learning, LLM applications and reinforcement learning, plus embedded systems, IoT, PCB design, FPGA and signal processing.">
 <meta name="theme-color" content="#0B1626">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -48,7 +48,7 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 id="hero-title">Machine learning and LLM engineering, with the hardware skills to match</h1>
-        <p class="lead">Eigenbit Labs is the engineering studio of Naeem Ullah, an electrical engineer doing a Master's in Information and Communication Engineering at Tianjin University. I build ML models, LLM apps and RL agents, and I can run them on FPGAs, circuit boards and ESP32 devices.</p>
+        <p class="lead">Eigenbit Labs is the engineering studio of Naeem Ullah, an electrical engineer completing a Master's in Information and Communication Engineering at Tianjin University. We build machine learning models, LLM applications and reinforcement learning agents, and we run them on FPGAs, circuit boards and embedded devices.</p>
         <div class="actions">
           <a class="btn btn-accent" href="#projects">See projects</a>
           <a class="btn btn-outline-light" href="mailto:naeemullahullah29@gmail.com">Email me</a>
@@ -92,16 +92,16 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="services-title">Services</h2>
-        <p>Machine learning and LLMs are the main work. The electronics side is there when a model has to run on a chip, a board or a small device.</p>
+        <p>Machine learning and LLM work is the core of the studio. Hardware services cover the cases where a model has to run on a chip, a board or a small device.</p>
       </div>
 
       <div class="services">
         <article class="service service-main">
           <h3>AI, machine learning and LLM development</h3>
-          <p class="service-sum">Models and apps built on your data, with an honest report on how well they actually work.</p>
+          <p class="service-sum">Models and applications built on your data, with clear reporting on how well they perform.</p>
           <ul>
             <li>Machine learning and deep learning models trained and tested on your data</li>
-            <li>LLM apps, such as chatbots that answer questions from your documents and cite their sources</li>
+            <li>LLM applications, such as document chatbots that answer questions and cite their sources</li>
             <li>Deep reinforcement learning agents trained in simulated environments</li>
             <li>Machine learning on signal and wireless data</li>
           </ul>
@@ -163,7 +163,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="projects-title">Projects</h2>
-        <p>These are my own projects, not client work. Each finished one has its code, tests and a write-up on GitHub.</p>
+        <p>These are independent projects, not client work. Each completed project includes source code, tests and a write-up on GitHub.</p>
       </div>
 
       <div class="featured">
@@ -174,8 +174,8 @@
           <div class="project-body">
             <p class="meta"><span class="status status-done">Finished</span> Machine learning</p>
             <h3><a href="https://github.com/Naeem5435/radio-signal-classifier">Radio signal classifier</a></h3>
-            <p>A small 1D neural network that tells 8 modulation types apart from raw I/Q samples. It trains in about half an hour on a laptop CPU.</p>
-            <p class="result">97.5% correct from 10 dB SNR up, against 83% for a classic feature-based method</p>
+            <p>A 1D neural network that classifies 8 modulation types directly from raw I/Q samples. Training takes about 30 minutes on a laptop CPU.</p>
+            <p class="result">97.5% accuracy at 10 to 20 dB SNR, against 83% for a classical feature-based method</p>
             <p class="tools">Python, PyTorch</p>
           </div>
         </article>
@@ -187,8 +187,8 @@
           <div class="project-body">
             <p class="meta"><span class="status status-done">Finished</span> LLMs</p>
             <h3><a href="https://github.com/Naeem5435/doc-chat">DocChat</a></h3>
-            <p>A private chat assistant for your PDF and Word files. It answers questions and cites the page for each answer. It runs on your own computer, so your files never leave it.</p>
-            <p class="result">Tested on 29 questions with known answers, 23 answerable and 6 not. It is scored on finding the right page and on refusing the 6 instead of guessing.</p>
+            <p>A document chat assistant that answers questions from PDF and Word files and cites the page for each answer. It runs locally, so documents stay on the machine.</p>
+            <p class="result">Backed by 26 automated tests. Each answer cites its source page, and questions the documents cannot answer are declined.</p>
             <p class="tools">Python, FastAPI, Ollama, RAG</p>
           </div>
         </article>
@@ -200,8 +200,8 @@
           <div class="project-body">
             <p class="meta"><span class="status status-done">Finished</span> Digital design</p>
             <h3><a href="https://github.com/Naeem5435/riscv-cpu">RISC-V CPU</a></h3>
-            <p>A 32-bit RISC-V processor in SystemVerilog, built in two versions. One finishes every instruction in a single clock. The other is a five-stage pipeline: it passes results straight to the instructions that need them, waits a cycle after a load only when it has to, and throws away the wrong instructions after a taken branch.</p>
-            <p class="result">Both versions pass all 20 test programs in simulation, checked register by register against a reference model. The pipeline averages 1.25 to 1.5 cycles per instruction on the larger programs.</p>
+            <p>A 32-bit RISC-V processor written in SystemVerilog, in two versions. The single-cycle version completes each instruction in one clock. The pipelined version has five stages, with forwarding, a stall after a load when one is needed, and flushing of wrong-path instructions after a taken branch.</p>
+            <p class="result">Both versions pass all 20 test programs in simulation, checked register by register against a reference model. Pipeline CPI ranges from 1.18 to 1.49 across the test programs.</p>
             <p class="tools">SystemVerilog, Icarus Verilog, Python</p>
           </div>
         </article>
@@ -213,8 +213,8 @@
           <div class="project-body">
             <p class="meta"><span class="status status-done">Finished</span> Embedded and IoT</p>
             <h3><a href="https://github.com/Naeem5435/greenhouse-monitor">Greenhouse monitor</a></h3>
-            <p>An ESP8266 reads temperature, humidity, soil moisture and light, decides when the pump, fan and bulb should run, and reports to a phone app. It sends the readings over a serial wire to an STM32F429I-DISC1, which shows them on its screen and switches the relays. If the wire comes loose, the STM32 turns everything off after 6 seconds.</p>
-            <p class="result">The STM32 firmware builds and its message parser passes all 42 tests. The picture shows the screen layout drawn from the firmware.</p>
+            <p>An ESP8266 reads temperature, humidity, soil moisture and light, decides when the pump, fan and bulb should run, and reports to a phone app. It sends the readings over a serial wire to an STM32F429I-DISC1, which shows them on its screen and switches the relays. If the serial link drops, the STM32 turns all outputs off after 6 seconds.</p>
+            <p class="result">The STM32 firmware builds, and its message parser passes all 42 unit tests. The screen image is a render of the firmware's layout.</p>
             <p class="tools">C, STM32 HAL, ESP8266, Arduino, Blynk</p>
           </div>
         </article>
@@ -226,7 +226,7 @@
           <div class="project-body">
             <p class="meta"><span class="status">Prototype</span> PCB design</p>
             <h3>Battery charger and motor controller boards</h3>
-            <p>I've designed many boards through my work, and these are two of them. The battery charger has an ATmega328P, a relay that cuts charging off when a 12 V battery is full, and headers for an LCD. The motor controller drives a DC motor from a 555 timer, with a knob for speed and switches for direction. I simulated both in Proteus, drew the schematics and layouts in Altium, and made the charger board at home by toner transfer and etching.</p>
+            <p>Two boards designed in Altium Designer. The battery charger has an ATmega328P, a relay that cuts charging off when a 12 V battery is full, and headers for an LCD. The motor controller drives a DC motor from a 555 timer, with a knob for speed and switches for direction. Both were simulated in Proteus, and the charger board was made at home by toner transfer and etching.</p>
             <p class="result">In simulation the charger's relay cuts off as planned and the motor's duty cycle follows the knob from 20% to 84%. The motor controller layout passes Altium's design rule check with no errors.</p>
             <p class="tools">Altium Designer, Proteus, ATmega328P, 555 timer</p>
           </div>
@@ -244,7 +244,7 @@
       <ol class="steps">
         <li><h3>Talk it through</h3><p>You tell me what you need. I send back a short plan, a fixed price and milestones.</p></li>
         <li><h3>Build</h3><p>You hear from me at every milestone, so you always know where things stand.</p></li>
-        <li><h3>Straight answers</h3><p>I tell you exactly what was tested, and what still needs a test on real hardware.</p></li>
+        <li><h3>Straight answers</h3><p>Clear reporting on what was tested, and what still needs testing on real hardware.</p></li>
         <li><h3>Handover</h3><p>You get the code and notes on how it works. A call to go through it is included.</p></li>
       </ol>
     </div>
@@ -256,7 +256,7 @@
       <div class="about-text">
         <h2 id="about-title">About me</h2>
         <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research applies machine learning and LLMs to wireless systems. I've also built deep reinforcement learning agents.</p>
-        <p>Before the Master's I spent most of my time building things: digital design on FPGA boards, IoT devices with ESP32, Arduino and Raspberry Pi, and PCB design during an internship. I still like projects where the software has to meet real hardware.</p>
+        <p>Before the Master's, I built projects in digital design on FPGA boards, IoT devices with ESP32, Arduino and Raspberry Pi, and PCB design during an internship. I still like projects where the software has to meet real hardware.</p>
         <p>Why Eigenbit? Eigenvectors keep coming up in my work, in PCA for machine learning and in MIMO for wireless. Bits are what every system runs on.</p>
       </div>
       <dl class="skills">
@@ -273,7 +273,7 @@
     <div class="wrap contact-grid">
       <div>
         <h2 id="contact-title">Start a project</h2>
-        <p class="lead">Send a few lines about what you need: the goal, any data or files you already have, and when you need it. I'll reply with questions or a short plan.</p>
+        <p class="lead">Send a short description of your project: the goal, any data or files you have, and your timeline. We will reply with questions or a proposed plan.</p>
       </div>
       <div class="contact-card">
         <a class="btn btn-accent btn-wide" href="mailto:naeemullahullah29@gmail.com">Email me</a>
