@@ -1,73 +1,135 @@
-// Mobile menu
-(() => {
-  const btn = document.querySelector('.menu-btn');
-  const nav = document.getElementById('site-nav');
-  if (!btn || !nav) return;
+'use strict';
 
-  const setOpen = open => {
-    btn.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
-  };
+// Preserve links shared before the change to separate pages.
+const legacy = { '#about': 'about.html', '#contact': 'contact.html', '#process': 'services.html#process' };
+if (document.querySelector('.hero') && Object.hasOwn(legacy, location.hash)) {
+  location.replace(legacy[location.hash]);
+}
 
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
-  });
-  matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
-})();
-
-// Hero figure: draw noisy I/Q samples, compute their covariance and show the main eigenvector (PCA)
-(() => {
-  const svg = document.getElementById('pca');
-  if (!svg) return;
-  const dots = svg.querySelector('#dots'), ell = svg.querySelector('#ell'), vec = svg.querySelector('#vec'),
-        head = svg.querySelector('#head'), origin = svg.querySelector('#origin'),
-        out = document.getElementById('pca-out'), btn = document.getElementById('resample');
-  const N = 260, S = 26, C0 = 200;
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
-  const X = x => C0 + x * S, Y = y => C0 - y * S;
-  const f = n => n.toFixed(1);
-
-  function draw(theta, s1, s2) {
-    const c = Math.cos(theta), s = Math.sin(theta), pts = [];
-    for (let i = 0; i < N; i++) { const a = gauss() * s1, b = gauss() * s2; pts.push([a * c - b * s, a * s + b * c]); }
-    let mx = 0, my = 0;
-    for (const [x, y] of pts) { mx += x; my += y; }
-    mx /= N; my /= N;
-    let sxx = 0, syy = 0, sxy = 0;
-    for (const [x, y] of pts) { const dx = x - mx, dy = y - my; sxx += dx * dx; syy += dy * dy; sxy += dx * dy; }
-    sxx /= N - 1; syy /= N - 1; sxy /= N - 1;
-    const mid = (sxx + syy) / 2, d = Math.hypot((sxx - syy) / 2, sxy), l1 = mid + d, l2 = mid - d;
-    const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-
-    dots.innerHTML = pts.map(([x, y]) => `<circle cx="${f(X(x))}" cy="${f(Y(y))}" r="2.6"/>`).join('');
-    const cx = X(mx), cy = Y(my);
-    ell.setAttribute('cx', f(cx)); ell.setAttribute('cy', f(cy));
-    ell.setAttribute('rx', f(2 * Math.sqrt(l1) * S)); ell.setAttribute('ry', f(2 * Math.sqrt(l2) * S));
-    ell.setAttribute('transform', `rotate(${(-ang * 180 / Math.PI).toFixed(2)} ${f(cx)} ${f(cy)})`);
-    const L = 2 * Math.sqrt(l1), ex = X(mx + L * Math.cos(ang)), ey = Y(my + L * Math.sin(ang));
-    const ux = Math.cos(ang), uy = -Math.sin(ang);
-    vec.setAttribute('x1', f(cx)); vec.setAttribute('y1', f(cy)); vec.setAttribute('x2', f(ex)); vec.setAttribute('y2', f(ey));
-    head.setAttribute('x1', f(ex - ux * 6)); head.setAttribute('y1', f(ey - uy * 6)); head.setAttribute('x2', f(ex)); head.setAttribute('y2', f(ey));
-    origin.setAttribute('cx', f(cx)); origin.setAttribute('cy', f(cy));
-    const deg = ((ang * 180 / Math.PI) % 180 + 180) % 180;
-    out.innerHTML = `<span>samples <b>${N}</b></span><span class="lam">λ1 <b>${l1.toFixed(2)}</b></span><span class="lam">λ2 <b>${l2.toFixed(2)}</b></span><span class="ang">angle <b>${deg.toFixed(0)}°</b></span>`;
-    out.setAttribute('aria-label', `Largest eigenvalue ${l1.toFixed(2)}, smallest ${l2.toFixed(2)}, main axis at ${deg.toFixed(0)} degrees.`);
+const menu = document.querySelector('.toggle');
+const header = menu.closest('header');
+const mobile = matchMedia('(max-width: 760px)');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  header.classList.toggle('open', open);
+}
+menu.hidden = false;
+header.classList.add('interactive');
+menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+// Keep the tab order in sync with the position of the menu on narrow screens.
+const nav = header.querySelector('nav');
+function placeMenu() {
+  setMenu(false);
+  if (mobile.matches) menu.after(nav);
+  else header.querySelector('.brand').after(nav);
+}
+mobile.addEventListener('change', placeMenu);
+placeMenu();
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && header.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
-
-  function show() {
-    svg.classList.remove('drawn');
-    void svg.getBoundingClientRect();
-    requestAnimationFrame(() => svg.classList.add('drawn'));
+});
+document.addEventListener('click', e => {
+  if (!header.contains(e.target) || e.target.closest('a')) setMenu(false);
+});
+header.addEventListener('focusout', e => {
+  if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
+});
+const filters = document.querySelector('.filters');
+if (filters) {
+  const tabs = [...filters.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('.card')];
+  function update() {
+    const hash = location.hash.slice(1);
+    const category = tabs.some(tab => tab.dataset.filter === hash) ? hash : 'all';
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === category)));
+    cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.group !== category; });
+    const visible = cards.filter(card => !card.hidden);
+    const count = visible.length;
+    cards.forEach(card => card.classList.toggle('featured', card === visible[0] && count % 2 === 1));
+    document.getElementById('result-count').textContent = count + (count === 1 ? ' project' : ' projects');
   }
+  tabs.forEach(tab => tab.addEventListener('click', () => { location.hash = tab.dataset.filter; }));
+  window.addEventListener('hashchange', update);
+  filters.hidden = false;
+  update();
+}
 
-  draw(0.76, 2.0, 0.6);
-  show();
-  btn.addEventListener('click', () => {
-    draw(rnd() * Math.PI, 1.6 + rnd() * 0.6, 0.45 + rnd() * 0.35);
-    show();
+const copy = document.getElementById('copy');
+if (copy && navigator.clipboard) {
+  copy.hidden = false;
+  let timeout;
+  copy.addEventListener('click', async () => {
+    const link = copy.previousElementSibling;
+    const status = document.getElementById('copy-status');
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(link.textContent);
+      copy.classList.add('copied');
+      status.textContent = 'Email copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(link);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      status.textContent = 'Address selected. Use Copy.';
+    }
+    timeout = setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 2500);
   });
-})();
+}
+
+// Store an explicit choice, otherwise follow the device's appearance.
+const theme = document.querySelector('.theme');
+const preference = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  theme.setAttribute('aria-pressed', String(mode === 'dark'));
+  theme.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+}
+theme.hidden = false;
+applyTheme(document.documentElement.dataset.theme);
+theme.addEventListener('click', () => {
+  const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(mode);
+  try { localStorage.setItem('eigenbit-theme', mode); } catch {}
+});
+function syncTheme() {
+  let mode;
+  try { mode = localStorage.getItem('eigenbit-theme'); } catch {}
+  applyTheme(mode || (preference.matches ? 'dark' : 'light'));
+}
+preference.addEventListener('change', syncTheme);
+window.addEventListener('storage', syncTheme);
+window.addEventListener('pageshow', syncTheme);
+
+// Keep a direct image link as the fallback for browsers without dialog support.
+const viewer = document.querySelector('.viewer');
+if (viewer && viewer.showModal) {
+  const trigger = document.querySelector('.case-body figure a');
+  const pan = viewer.querySelector('.pan');
+  const image = viewer.querySelector('img');
+  const zoom = viewer.querySelector('.zoom');
+  function setZoom(on, x = .5, y = .5) {
+    pan.classList.toggle('zoomed', on);
+    zoom.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in');
+    if (on) {
+      pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth / 2;
+      pan.scrollTop = y * pan.scrollHeight - pan.clientHeight / 2;
+    }
+  }
+  trigger.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setZoom(false);
+    viewer.showModal();
+    pan.scrollTo(0, 0);
+  });
+  zoom.addEventListener('click', () => setZoom(!pan.classList.contains('zoomed')));
+  image.addEventListener('click', e => {
+    setZoom(!pan.classList.contains('zoomed'), e.offsetX / image.width, e.offsetY / image.height);
+  });
+  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+}

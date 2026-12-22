@@ -1,319 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eigenbit Labs: machine learning, LLMs and embedded engineering</title>
-<meta name="description" content="Eigenbit Labs is the engineering studio of Naeem Ullah: machine learning, LLM applications and reinforcement learning, plus embedded systems, IoT, PCB design, FPGA and signal processing.">
-<meta name="theme-color" content="#0B1626">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Eigenbit Labs: machine learning, LLMs and embedded engineering">
-<meta property="og:description" content="Machine learning, LLM apps and RL agents, with the hardware skills to put them on real devices.">
-<meta property="og:image" content="https://naeem5435.github.io/eigenbitlabs/assets/og.png">
-<meta property="og:url" content="https://naeem5435.github.io/eigenbitlabs/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naeem Ullah · Machine learning and embedded systems | Eigenbit Labs</title>
+  <meta name="description" content="Eigenbit Labs is the engineering portfolio of Naeem Ullah. Explore independent projects in machine learning, language models, wireless systems and electronics.">
+  <link rel="canonical" href="https://naeem5435.github.io/eigenbitlabs/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Naeem Ullah · Machine learning and embedded systems | Eigenbit Labs">
+  <meta property="og:description" content="Eigenbit Labs is the engineering portfolio of Naeem Ullah. Explore independent projects in machine learning, language models, wireless systems and electronics.">
+  <meta property="og:image" content="https://naeem5435.github.io/eigenbitlabs/assets/og.png">
+  <meta property="og:url" content="https://naeem5435.github.io/eigenbitlabs/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      const mode = localStorage.getItem('eigenbit-theme');
+      if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header" id="header">
-  <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Eigenbit Labs, back to top">
-      <img src="assets/mark.svg" alt="" width="36" height="36"><span>Eigenbit <b>Labs</b></span>
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
-      <span class="menu-icon" aria-hidden="true"></span>Menu
-    </button>
-    <nav id="site-nav" class="site-nav" aria-label="Sections">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#process">How we work</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-      <a class="btn btn-accent nav-cta" href="#contact">Start a project</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero dark" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1 id="hero-title">Machine learning and LLM engineering, with the hardware skills to match</h1>
-        <p class="lead">Eigenbit Labs is the engineering studio of Naeem Ullah, an electrical engineer completing a Master's in Information and Communication Engineering at Tianjin University. We build machine learning models, LLM applications and reinforcement learning agents, and we run them on FPGAs, circuit boards and embedded devices.</p>
-        <div class="actions">
-          <a class="btn btn-accent" href="#projects">See projects</a>
-          <a class="btn btn-outline-light" href="mailto:naeemullahullah29@gmail.com">Email me</a>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="38" alt="">Eigenbit Labs</a>
+      <nav id="navigation" aria-label="Main"><a href="index.html" aria-current="page" class="active">Home</a><a href="projects.html" class="">Projects</a><a href="services.html" class="">Services</a><a href="about.html" class="">About</a></nav>
+      <div class="nav-tools">
+        <button type="button" class="theme" hidden aria-label="Dark mode" aria-pressed="false"><svg class="icon moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="btn dark" href="contact.html">Get in touch <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <button class="toggle" hidden aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <div class="byline"><img src="assets/naeem.jpg" alt="" width="40" height="40"><strong>Naeem Ullah</strong><span>Electrical Engineer</span></div>
+          <h1>Machine learning<br>meets <span>hardware.</span></h1>
+          <p>I build local AI assistants, radio signal classifiers, and embedded systems for connected devices.</p>
+          <div class="actions">
+            <a class="btn primary" href="projects.html">View projects <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="btn secondary" href="https://github.com/Naeem5435"><img src="assets/github.svg" width="20" height="20" alt=""> GitHub <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="grid-paper"></div><div class="traces"></div>
+          <div class="silicon"></div>
+          <i></i><i></i><i></i><i></i>
         </div>
       </div>
-
-      <figure class="scope">
-        <div class="scope-screen">
-          <svg id="pca" viewBox="0 0 400 400" role="img" aria-labelledby="pca-title">
-            <title id="pca-title">Noisy signal samples with their main eigenvector</title>
-            <defs>
-              <pattern id="div" width="44" height="44" patternUnits="userSpaceOnUse" x="24" y="24">
-                <path d="M44 0V44M0 44H44" fill="none" stroke="#1E3350" stroke-width="1" stroke-dasharray="2 4"/>
-              </pattern>
-              <marker id="tip" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F5C518"/></marker>
-            </defs>
-            <rect x="24" y="24" width="352" height="352" fill="url(#div)" stroke="#22395A"/>
-            <g stroke="#2A4466" stroke-width="1.2">
-              <line x1="200" y1="24" x2="200" y2="376"/>
-              <line x1="24" y1="200" x2="376" y2="200"/>
-            </g>
-            <text x="362" y="190" fill="#7D93AE" font-family="IBM Plex Mono, monospace" font-size="14">I</text>
-            <text x="208" y="42" fill="#7D93AE" font-family="IBM Plex Mono, monospace" font-size="14">Q</text>
-            <g id="dots"></g>
-            <ellipse id="ell" pathLength="1" cx="200" cy="200" rx="104" ry="31" transform="rotate(-43 200 200)" fill="none" stroke="#2CC4DA" stroke-width="2.4"/>
-            <line id="vec" pathLength="1" x1="200" y1="200" x2="276" y2="129" stroke="#F5C518" stroke-width="4.5" stroke-linecap="round"/>
-            <line id="head" x1="270" y1="135" x2="276" y2="129" stroke="#F5C518" stroke-width="4.5" marker-end="url(#tip)"/>
-            <circle id="origin" cx="200" cy="200" r="6" fill="#F5C518"/>
-          </svg>
-          <div class="readout" id="pca-out" role="status"></div>
+    </section>
+    <section class="band" id="projects">
+      <div class="wrap">
+        <div class="heading"><h2>Selected projects</h2><a class="text-link" href="projects.html">View all projects <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="cards">
+      <article class="card" data-group="ai">
+        <div class="frame"><img src="assets/covers/radio.webp" width="1200" height="675" alt=""></div>
+        <div class="card-copy">
+          <span class="label">Machine learning</span>
+          <h3><a href="projects/radio-signal-classifier.html">Radio signal classifier <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>A neural network that recognizes eight modulation types from raw radio samples.</p>
         </div>
-        <figcaption>
-          <p>Each dot is a noisy radio sample. The yellow arrow points where they spread out the most. That direction is an eigenvector, which is where the name Eigenbit comes from.</p>
-          <button type="button" class="btn btn-small btn-outline-light" id="resample">Try another batch</button>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="services" aria-labelledby="services-title">
+      </article>
+      <article class="card" data-group="ai">
+        <div class="frame"><img src="assets/covers/doc.webp" width="1200" height="675" alt=""></div>
+        <div class="card-copy">
+          <span class="label">LLM applications</span>
+          <h3><a href="projects/docchat.html">DocChat <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>A private AI assistant that answers questions with citations from your documents.</p>
+        </div>
+      </article>
+      <article class="card" data-group="digital">
+        <div class="frame"><img src="assets/covers/cpu.webp" width="1200" height="675" alt=""></div>
+        <div class="card-copy">
+          <span class="label">Digital design</span>
+          <h3><a href="projects/riscv-cpu.html">RISC-V CPU <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+          <p>A 32-bit processor with single-cycle and five-stage pipeline designs.</p>
+        </div>
+      </article></div>
+      </div>
+    </section>
+    <section class="wrap band expertise" id="services">
+      <div><h2>What I do</h2><p>I work on the software that interprets data and the hardware that collects it.</p><a class="text-link" href="services.html">Explore services <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <div class="disciplines"><a href="services.html#service-0"><span class="service-icon"><svg class="icon network" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 6-7 11m14 0L12 6M8 19h8M14.5 4a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM7 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg></span>Machine learning and LLMs<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="services.html#service-1"><span class="service-icon"><svg class="icon chip" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM2 9h3m-3 6h3m14 0h3m-3-6h3M9 2v3m6-3v3m0 14v3m-6-3v3"/></svg></span>Embedded systems and IoT<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="services.html#service-2"><span class="service-icon"><svg class="icon pcb" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM8 3v7l6 6v5M3 16h4m9-13v5m5 3h-5m-6 5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm6-6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></svg></span>PCB and electronics design<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="services.html#service-3"><span class="service-icon"><svg class="icon digital" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15h4V6h6v9h6V6h4M2 20h20"/></svg></span>Digital design and FPGA<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="services.html#service-4"><span class="service-icon"><svg class="icon wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></span>Wireless and signal processing<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="services.html#service-5"><span class="service-icon"><svg class="icon paper" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h4"/></svg></span>Technical documentation<svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    </section>
+    <section class="invite wrap">
+      <div><h2>Have a project in mind?</h2><p>Tell me what you’re building and where you need help.</p></div>
+      <a class="btn primary" href="contact.html">Get in touch <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </section>
+  </main>
+  <footer>
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="services-title">Services</h2>
-        <p>Machine learning and LLM work is the core of the studio. Hardware services cover the cases where a model has to run on a chip, a board or a small device.</p>
-      </div>
-
-      <div class="services">
-        <article class="service service-main">
-          <h3>AI, machine learning and LLM development</h3>
-          <p class="service-sum">Models and applications built on your data, with clear reporting on how well they perform.</p>
-          <ul>
-            <li>Machine learning and deep learning models trained and tested on your data</li>
-            <li>LLM applications, such as document chatbots that answer questions and cite their sources</li>
-            <li>Deep reinforcement learning agents trained in simulated environments</li>
-            <li>Machine learning on signal and wireless data</li>
-          </ul>
-          <p class="tools">Python, PyTorch, scikit-learn, RAG, Ollama</p>
-        </article>
-
-        <article class="service">
-          <h3>Embedded systems and IoT</h3>
-          <ul>
-            <li>ESP32 and Arduino firmware in C and C++</li>
-            <li>Sensors over Wi-Fi and MQTT, with live dashboards</li>
-            <li>Raspberry Pi projects</li>
-          </ul>
-          <p class="tools">C, C++, FreeRTOS, ESP32</p>
-        </article>
-
-        <article class="service">
-          <h3>PCB and electronics design</h3>
-          <ul>
-            <li>Schematics and PCB layout in Altium Designer</li>
-            <li>Custom boards for sensor and IoT projects</li>
-          </ul>
-          <p class="tools">Altium Designer</p>
-        </article>
-
-        <article class="service">
-          <h3>Digital design and FPGA</h3>
-          <ul>
-            <li>Verilog and SystemVerilog modules and state machines</li>
-            <li>Self-checking testbenches and UVM verification</li>
-            <li>FPGA designs, tested in simulation first</li>
-          </ul>
-          <p class="tools">Verilog, SystemVerilog, RISC-V</p>
-        </article>
-
-        <article class="service">
-          <h3>MATLAB, wireless and signal processing</h3>
-          <ul>
-            <li>Simulations of wireless communication systems</li>
-            <li>Signal processing in MATLAB and Python</li>
-            <li>Reproducing the results of a research paper</li>
-          </ul>
-          <p class="tools">MATLAB, Python, 5G/6G research</p>
-        </article>
-
-        <article class="service">
-          <h3>Technical documentation and research support</h3>
-          <ul>
-            <li>Technical reports, documentation and white papers</li>
-            <li>Clear write-ups of methods and results</li>
-          </ul>
-          <p class="tools">Every project comes with a short write-up</p>
-        </article>
-      </div>
+      <div class="foot-top"><a class="brand" href="index.html"><img src="assets/mark.svg" width="38" height="38" alt="">Eigenbit Labs</a><nav aria-label="Footer"><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div>
+      <div class="foot-end"><span>© 2026 Naeem Ullah</span><a href="https://github.com/Naeem5435">GitHub <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.upwork.com/freelancers/~01ac975618ebd7babb">Upwork <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.fiverr.com/naeem_ullah2">Fiverr <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
     </div>
-  </section>
-
-  <section class="section section-alt" id="projects" aria-labelledby="projects-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-        <p>These are independent projects, not client work. Each completed project includes source code, tests and a write-up on GitHub.</p>
-      </div>
-
-      <div class="featured">
-        <article class="project">
-          <a class="project-shot" href="https://github.com/Naeem5435/radio-signal-classifier" tabindex="-1" aria-hidden="true">
-            <img src="assets/projects/radio-accuracy.png" alt="" width="1040" height="598" loading="lazy">
-          </a>
-          <div class="project-body">
-            <p class="meta"><span class="status status-done">Finished</span> Machine learning</p>
-            <h3><a href="https://github.com/Naeem5435/radio-signal-classifier">Radio signal classifier</a></h3>
-            <p>A 1D neural network that classifies 8 modulation types directly from raw I/Q samples. Training takes about 30 minutes on a laptop CPU.</p>
-            <p class="result">97.5% accuracy at 10 to 20 dB SNR, against 83% for a classical feature-based method</p>
-            <p class="tools">Python, PyTorch</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <a class="project-shot" href="https://github.com/Naeem5435/doc-chat" tabindex="-1" aria-hidden="true">
-            <img src="assets/projects/docchat.jpg" alt="" width="1000" height="600" loading="lazy">
-          </a>
-          <div class="project-body">
-            <p class="meta"><span class="status status-done">Finished</span> LLMs</p>
-            <h3><a href="https://github.com/Naeem5435/doc-chat">DocChat</a></h3>
-            <p>A document chat assistant that answers questions from PDF and Word files and cites the page for each answer. It runs locally, so documents stay on the machine.</p>
-            <p class="result">Backed by 26 automated tests. Each answer cites its source page, and questions the documents cannot answer are declined.</p>
-            <p class="tools">Python, FastAPI, Ollama, RAG</p>
-          </div>
-        </article>
-
-        <article class="project project-wide">
-          <a class="project-shot" href="https://github.com/Naeem5435/riscv-cpu" tabindex="-1" aria-hidden="true">
-            <img src="assets/projects/riscv-pipeline.png" alt="" width="2400" height="1533" loading="lazy">
-          </a>
-          <div class="project-body">
-            <p class="meta"><span class="status status-done">Finished</span> Digital design</p>
-            <h3><a href="https://github.com/Naeem5435/riscv-cpu">RISC-V CPU</a></h3>
-            <p>A 32-bit RISC-V processor written in SystemVerilog, in two versions. The single-cycle version completes each instruction in one clock. The pipelined version has five stages, with forwarding, a stall after a load when one is needed, and flushing of wrong-path instructions after a taken branch.</p>
-            <p class="result">Both versions pass all 20 test programs in simulation, checked register by register against a reference model. Pipeline CPI ranges from 1.18 to 1.49 across the test programs.</p>
-            <p class="tools">SystemVerilog, Icarus Verilog, Python</p>
-          </div>
-        </article>
-
-        <article class="project project-wide">
-          <a class="project-shot" href="https://github.com/Naeem5435/greenhouse-monitor" tabindex="-1" aria-hidden="true">
-            <img src="assets/projects/greenhouse-screen.png" alt="" width="2388" height="1104" loading="lazy">
-          </a>
-          <div class="project-body">
-            <p class="meta"><span class="status status-done">Finished</span> Embedded and IoT</p>
-            <h3><a href="https://github.com/Naeem5435/greenhouse-monitor">Greenhouse monitor</a></h3>
-            <p>An ESP8266 reads temperature, humidity, soil moisture and light, decides when the pump, fan and bulb should run, and reports to a phone app. It sends the readings over a serial wire to an STM32F429I-DISC1, which shows them on its screen and switches the relays. If the serial link drops, the STM32 turns all outputs off after 6 seconds.</p>
-            <p class="result">The STM32 firmware builds, and its message parser passes all 42 unit tests. The screen image is a render of the firmware's layout.</p>
-            <p class="tools">C, STM32 HAL, ESP8266, Arduino, Blynk</p>
-          </div>
-        </article>
-
-        <article class="project project-wide">
-          <div class="project-shot">
-            <img src="assets/projects/pcb-boards.png" alt="Altium layout and 3D view of the battery charger board, its layout ironed onto copper, and the Altium layout of the PWM motor controller" width="1908" height="1736" loading="lazy">
-          </div>
-          <div class="project-body">
-            <p class="meta"><span class="status">Prototype</span> PCB design</p>
-            <h3>Battery charger and motor controller boards</h3>
-            <p>Two boards designed in Altium Designer. The battery charger has an ATmega328P, a relay that cuts charging off when a 12 V battery is full, and headers for an LCD. The motor controller drives a DC motor from a 555 timer, with a knob for speed and switches for direction. Both were simulated in Proteus, and the charger board was made at home by toner transfer and etching.</p>
-            <p class="result">In simulation the charger's relay cuts off as planned and the motor's duty cycle follows the knob from 20% to 84%. The motor controller layout passes Altium's design rule check with no errors.</p>
-            <p class="tools">Altium Designer, Proteus, ATmega328P, 555 timer</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="process" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="process-title">How we work together</h2>
-        <p>Everything is agreed in writing before work starts.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Talk it through</h3><p>You tell me what you need. I send back a short plan, a fixed price and milestones.</p></li>
-        <li><h3>Build</h3><p>You hear from me at every milestone, so you always know where things stand.</p></li>
-        <li><h3>Straight answers</h3><p>Clear reporting on what was tested, and what still needs testing on real hardware.</p></li>
-        <li><h3>Handover</h3><p>You get the code and notes on how it works. A call to go through it is included.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="about" aria-labelledby="about-title">
-    <div class="wrap about">
-      <img class="portrait" src="assets/naeem.jpg" alt="Naeem Ullah" width="560" height="739" loading="lazy">
-      <div class="about-text">
-        <h2 id="about-title">About me</h2>
-        <p>I'm Naeem Ullah. I studied electrical engineering and I'm now doing a Master's in Information and Communication Engineering at Tianjin University, where my research applies machine learning and LLMs to wireless systems. I've also built deep reinforcement learning agents.</p>
-        <p>Before the Master's, I built projects in digital design on FPGA boards, IoT devices with ESP32, Arduino and Raspberry Pi, and PCB design during an internship. I still like projects where the software has to meet real hardware.</p>
-        <p>Why Eigenbit? Eigenvectors keep coming up in my work, in PCA for machine learning and in MIMO for wireless. Bits are what every system runs on.</p>
-      </div>
-      <dl class="skills">
-        <div><dt>Machine learning and AI</dt><dd>Python, PyTorch, scikit-learn, deep learning, deep RL</dd></div>
-        <div><dt>LLMs</dt><dd>Retrieval-augmented generation, document chatbots</dd></div>
-        <div><dt>Embedded and IoT</dt><dd>C, C++, FreeRTOS, ESP32, Arduino, Raspberry Pi</dd></div>
-        <div><dt>Hardware</dt><dd>Altium Designer, Verilog, SystemVerilog, FPGA</dd></div>
-        <div><dt>Research</dt><dd>Wireless communication, 5G/6G, MATLAB</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section contact dark" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
-      <div>
-        <h2 id="contact-title">Start a project</h2>
-        <p class="lead">Send a short description of your project: the goal, any data or files you have, and your timeline. We will reply with questions or a proposed plan.</p>
-      </div>
-      <div class="contact-card">
-        <a class="btn btn-accent btn-wide" href="mailto:naeemullahullah29@gmail.com">Email me</a>
-        <a class="contact-mail" href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a>
-        <a class="btn btn-outline-light btn-wide" href="https://www.upwork.com/freelancers/~01ac975618ebd7babb">Hire me on Upwork</a>
-        <a class="btn btn-outline-light btn-wide" href="https://www.fiverr.com/naeem_ullah2">Hire me on Fiverr</a>
-        <a class="btn btn-outline-light btn-wide" href="https://github.com/Naeem5435">See my GitHub</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32"><span>Eigenbit <b>Labs</b></span></a>
-      <p>The engineering studio of Naeem Ullah.</p>
-    </div>
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#process">How we work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <ul class="footer-links">
-      <li><a href="mailto:naeemullahullah29@gmail.com">naeemullahullah29@gmail.com</a></li>
-      <li><a href="https://www.upwork.com/freelancers/~01ac975618ebd7babb">Upwork</a></li>
-      <li><a href="https://www.fiverr.com/naeem_ullah2">Fiverr</a></li>
-      <li><a href="https://github.com/Naeem5435">GitHub</a></li>
-    </ul>
-  </div>
-  <div class="wrap footer-base">
-    <span>&copy; 2026 Naeem Ullah, Eigenbit Labs</span>
-    <span>Projects shown are my own work, not client projects.</span>
-  </div>
-</footer>
-
-<script src="js/site.js" defer></script>
+  </footer>
 </body>
 </html>

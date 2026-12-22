@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 0 1000 600" fill="none" stroke="#8363f4" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+   <g id="traces">
+     <path d="M208 267 67 186H-14l-116-67M208 256 73 178H14l-23-13M215 250l-86-50v-31L8 99"/>
+     <path d="M117 331-12 256H-74l-92-54M104 334-35 254v-26l-48-28"/>
+     <path d="m222 348-150 87h-87l-85 49M168 366l-82 47H45l-34 20m154-55-80 46H-63"/>
+     <path d="m210 423-79 46v30L-65 612m320-162-112 65v23L51 591M190 419 82 481H44l-110 63"/>
+     <path d="M243 181v-56L107 46V18m124 146v-33L14 5m242 139v-27L211 91V36"/>
+   </g>
+   <g id="pad" fill="#896aff" stroke="none">
+     <circle cx="-9" cy="165" r="3.3"/><circle cx="8" cy="99" r="3"/>
+     <circle cx="11" cy="433" r="3.3"/><circle cx="85" cy="424" r="2.5"/>
+     <circle cx="44" cy="481" r="2.5"/><circle cx="211" cy="36" r="3.3"/>
+     <circle cx="-12" cy="256" r="3"/>
+   </g>
+ </defs>
+ <g opacity=".56"><use href="#traces"/><use href="#traces" transform="translate(600 -12) scale(-1 1)"/></g>
+ <use href="#pad"/><use href="#pad" transform="translate(600 -12) scale(-1 1)"/>
+</svg>
