@@ -1,18 +1,23 @@
 # Eigenbit Labs
 
-Website of Eigenbit Labs, the engineering studio of Naeem Ullah. The main work is machine learning, LLM apps and reinforcement learning, along with embedded systems, PCB design, FPGA and signal processing.
+Naeem Ullah’s portfolio of independent machine learning, wireless and embedded engineering projects.
 
-Live site: https://naeem5435.github.io/eigenbitlabs/
+[Portfolio](https://naeem5435.github.io/eigenbitlabs/) · [Projects](https://naeem5435.github.io/eigenbitlabs/projects.html)
 
-## What is here
+## View the site
 
-- `index.html`: the page itself
-- `css/site.css`: all the styles
-- `js/site.js`: the phone menu and the hero figure
-- `assets/`: logo, favicons, link-preview image, portrait and project images
+Open `index.html` in a browser, or run `python3 -m http.server 3000` from the repository root and visit http://localhost:3000/. The clipboard button needs HTTPS or localhost. The email link also works without JavaScript.
 
-The hero figure draws 260 noisy signal samples, works out their covariance and shows the main eigenvector (PCA) as the yellow arrow. "Try another batch" draws a new cloud and recalculates it in the browser.
+The HTML files are ready to publish on GitHub Pages from the repository root. All internal navigation and assets use relative paths. No server, API key, external font provider or build service is needed for hosting.
 
-## Run locally
+## Update the portfolio
 
-Open `index.html` in a browser. There is no build step.
+1. Edit project descriptions, results and services in `tools/work.py`. The first three entries appear on the home page. To add a project, choose a unique URL slug and one of the existing filter groups, then add a WebP cover in `assets/covers/` and a project figure in `assets/projects/`.
+2. Edit the shared page templates, contact links and navigation in `tools/build.py`. Edit the layout in `css/site.css` and interactions in `js/site.js`. The eigenvector example on the About page uses `tools/pca.svg` and `js/pca.js`.
+3. Run `python3 -B tools/build.py` with Python 3.9 or later. This refreshes the generated HTML. Delete obsolete project HTML files if you remove or rename projects. Commit the generated pages along with the source files.
+
+Check the project filters, mobile menu, email link, project diagrams and the About page’s sample button before publishing. The project details include test conditions and distinguish simulations from hardware results.
+
+## Images and fonts
+
+The chip and project covers are illustrative artwork. The project pages use technical figures and screenshots from the actual projects, including [DocChat](https://github.com/Naeem5435/doc-chat). The radio cover is a procedural waveform. The chip, document, CPU, plant and circuit board covers are AI-generated illustrations. The portrait comes from the original portfolio. Geist and Geist Mono are bundled under the SIL Open Font License in `assets/fonts/`. The GitHub icon comes from Simple Icons.
