@@ -46,7 +46,9 @@ if (filters) {
     const category = tabs.some(tab => tab.dataset.filter === hash) ? hash : 'all';
     tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === category)));
     cards.forEach(card => { card.hidden = category !== 'all' && card.dataset.group !== category; });
-    const count = cards.filter(card => !card.hidden).length;
+    const visible = cards.filter(card => !card.hidden);
+    const count = visible.length;
+    cards.forEach(card => card.classList.toggle('featured', card === visible[0] && count % 2 === 1));
     document.getElementById('result-count').textContent = count + (count === 1 ? ' project' : ' projects');
   }
   tabs.forEach(tab => tab.addEventListener('click', () => { location.hash = tab.dataset.filter; }));
@@ -76,4 +78,58 @@ if (copy && navigator.clipboard) {
     }
     timeout = setTimeout(() => { copy.classList.remove('copied'); status.textContent = ''; }, 2500);
   });
+}
+
+// Store an explicit choice, otherwise follow the device's appearance.
+const theme = document.querySelector('.theme');
+const preference = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(mode) {
+  document.documentElement.dataset.theme = mode;
+  theme.setAttribute('aria-pressed', String(mode === 'dark'));
+  theme.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+}
+theme.hidden = false;
+applyTheme(document.documentElement.dataset.theme);
+theme.addEventListener('click', () => {
+  const mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(mode);
+  try { localStorage.setItem('eigenbit-theme', mode); } catch {}
+});
+function syncTheme() {
+  let mode;
+  try { mode = localStorage.getItem('eigenbit-theme'); } catch {}
+  applyTheme(mode || (preference.matches ? 'dark' : 'light'));
+}
+preference.addEventListener('change', syncTheme);
+window.addEventListener('storage', syncTheme);
+window.addEventListener('pageshow', syncTheme);
+
+// Keep a direct image link as the fallback for browsers without dialog support.
+const viewer = document.querySelector('.viewer');
+if (viewer && viewer.showModal) {
+  const trigger = document.querySelector('.case-body figure a');
+  const pan = viewer.querySelector('.pan');
+  const image = viewer.querySelector('img');
+  const zoom = viewer.querySelector('.zoom');
+  function setZoom(on, x = .5, y = .5) {
+    pan.classList.toggle('zoomed', on);
+    zoom.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in');
+    if (on) {
+      pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth / 2;
+      pan.scrollTop = y * pan.scrollHeight - pan.clientHeight / 2;
+    }
+  }
+  trigger.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setZoom(false);
+    viewer.showModal();
+    pan.scrollTo(0, 0);
+  });
+  zoom.addEventListener('click', () => setZoom(!pan.classList.contains('zoomed')));
+  image.addEventListener('click', e => {
+    setZoom(!pan.classList.contains('zoomed'), e.offsetX / image.width, e.offsetY / image.height);
+  });
+  viewer.querySelector('.dismiss').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 }

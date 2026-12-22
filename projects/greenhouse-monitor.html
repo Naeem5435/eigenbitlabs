@@ -4,17 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Greenhouse monitor | Eigenbit Labs</title>
-  <meta name="description" content="A two-board control system that monitors growing conditions and switches a pump, fan and light.">
+  <meta name="description" content="A sensor network that controls irrigation, airflow and lighting in a greenhouse.">
   <link rel="canonical" href="https://naeem5435.github.io/eigenbitlabs/projects/greenhouse-monitor.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Greenhouse monitor | Eigenbit Labs">
-  <meta property="og:description" content="A two-board control system that monitors growing conditions and switches a pump, fan and light.">
+  <meta property="og:description" content="A sensor network that controls irrigation, airflow and lighting in a greenhouse.">
   <meta property="og:image" content="https://naeem5435.github.io/eigenbitlabs/assets/og.png">
   <meta property="og:url" content="https://naeem5435.github.io/eigenbitlabs/projects/greenhouse-monitor.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {
+      const mode = localStorage.getItem('eigenbit-theme');
+      if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="../css/site.css">
   <script src="../js/site.js" defer></script>
 </head>
@@ -24,7 +31,10 @@
     <div class="wrap bar">
       <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="38" height="38" alt="">Eigenbit Labs</a>
       <nav id="navigation" aria-label="Main"><a href="../index.html" class="">Home</a><a href="../projects.html" class="active">Projects</a><a href="../services.html" class="">Services</a><a href="../about.html" class="">About</a></nav>
-      <a class="btn dark" href="../contact.html">Get in touch <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <div class="nav-tools">
+        <button type="button" class="theme" hidden aria-label="Dark mode" aria-pressed="false"><svg class="icon moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"/></svg><svg class="icon sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+        <a class="btn dark" href="../contact.html">Get in touch <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
       <button class="toggle" hidden aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
   </header>
@@ -35,29 +45,34 @@
         <div>
           <div class="label">Embedded systems</div>
           <h1>Greenhouse monitor</h1>
-          <p>A two-board control system that monitors growing conditions and switches a pump, fan and light.</p>
+          <p>A sensor network that controls irrigation, airflow and lighting in a greenhouse.</p>
           <a class="btn dark" href="https://github.com/Naeem5435/greenhouse-monitor">View on GitHub <svg class="icon out" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
         <img src="../assets/covers/plant.webp" width="1200" height="675" alt="">
       </div>
       <div class="case-body">
         <aside>
+          <div class="metric"><strong>42/42</strong><p>Message parser tests passed on a computer</p></div>
           <h2 class="label">Project type</h2>
           <p>Independent project</p>
           <h2 class="label">Tools</h2><p>C, STM32 HAL, ESP8266, Arduino, Blynk</p>
         </aside>
         <div>
-          <h2>What should the greenhouse do when a sensor link goes quiet?</h2>
+          <span class="label">Design</span><h2>What should the greenhouse do when a sensor link goes quiet?</h2>
           <p>An ESP8266 reads temperature, humidity, soil moisture and light. It sends readings to a phone through Blynk and sends a message to the STM32 every two seconds. The STM32 updates its screen and switches three relays. If six seconds pass without valid data, it turns all outputs off.</p>
           <figure>
             <a href="../assets/projects/greenhouse-screen.png" aria-label="Open full-size project figure"><img src="../assets/projects/greenhouse-screen.png" alt="Three screen states drawn from the firmware layout. The final screen shows the loss of the serial link."><span>View full size <svg class="icon expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg></span></a>
             <figcaption>Three screen states drawn from the firmware layout. The final screen shows the loss of the serial link.</figcaption>
           </figure>
-          <h2>42 parser tests passed</h2>
+          <span class="label">Results</span><h2>Testing the serial link</h2>
           <p>The STM32 firmware builds with Arm GCC. I tested the code that checks messages from the ESP8266 with 42 unit tests on a computer. The screen previews show how the firmware displays status. Full hardware testing is a separate step.</p>
         </div>
       </div>
-      <a class="next" href="charger-and-motor-controller.html"><span class="label">Next project</span>Charger and motor controller <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <dialog aria-label="Project figure" class="viewer">
+        <div class="viewer-bar"><span>Greenhouse monitor</span><button aria-label="Zoom in" class="zoom"><svg class="icon expand" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg><svg class="icon minus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button aria-label="Close figure" class="dismiss"><svg class="icon close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+        <div class="pan" tabindex="0" role="region" aria-label="Scrollable image"><img src="../assets/projects/greenhouse-screen.png" loading="lazy" alt="Three screen states drawn from the firmware layout. The final screen shows the loss of the serial link."></div>
+      </dialog>
+      <a class="next" href="charger-and-motor-controller.html"><span class="label">Next project</span><img src="../assets/covers/board.webp" width="82" height="50" loading="lazy" alt="">Charger and motor controller <svg class="icon arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     </article>
     <section class="invite wrap">
       <div><h2>Have a project in mind?</h2><p>Tell me what you’re building and where you need help.</p></div>

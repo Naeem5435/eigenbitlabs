@@ -15,7 +15,15 @@ PAGES = dict(Home='index.html', Projects='projects.html', Services='services.htm
 def icon(name):
     paths = dict(
         arrow='M4 12h16m-7-7 7 7-7 7', out='M5 19 19 5M6 5h13v13',
-        back='M20 12H4m7-7-7 7 7 7', plus='M5 12h14M12 5v14',
+        back='M20 12H4m7-7-7 7 7 7', minus='M5 12h14',
+        moon='M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z',
+        sun='M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+        network='m12 6-7 11m14 0L12 6M8 19h8M14.5 4a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM7 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm15 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+        chip='M5 5h14v14H5zM9 9h6v6H9zM2 9h3m-3 6h3m14 0h3m-3-6h3M9 2v3m6-3v3m0 14v3m-6-3v3',
+        pcb='M6 3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3V6q0-3 3-3ZM8 3v7l6 6v5M3 16h4m9-13v5m5 3h-5m-6 5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm6-6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+        digital='M2 15h4V6h6v9h6V6h4M2 20h20',
+        wave='M2 12h4l3-9 5 18 3-9h5',
+        paper='M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h4',
         menu='M2 7h20M2 17h20', close='M5 5l14 14M5 19 19 5',
         copy='M9 9h12v12H9zM15 5V3H3v12h2', check='m4 12 5 5L20 6',
         refresh='M20 4v6h-6M4 20v-6h6M4.6 9a8 8 0 0 1 14.5-1L20 10M4 14l.9 2a8 8 0 0 0 14.5-1',
@@ -39,7 +47,6 @@ def page(section, title, description, body, project=None):
       <a class="btn primary" href="{prefix}contact.html">Get in touch {out}</a>
     </section>'''
     extra = '<script src="js/pca.js" defer></script>' if section=='About' else ''
-    preload = '<link rel="preload" href="assets/covers/chip.webp" as="image">' if section=='Home' else ''
     title = escape(title) + ' | Eigenbit Labs'
     description = escape(description)
     canonical = BASE + (location if section!='Home' else '')
@@ -60,7 +67,13 @@ def page(section, title, description, body, project=None):
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/mark.svg">
   <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
   <link rel="preload" href="{prefix}assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  {preload}
+  <script>
+    document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try {{
+      const mode = localStorage.getItem('eigenbit-theme');
+      if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    }} catch {{}}
+  </script>
   <link rel="stylesheet" href="{prefix}css/site.css">
   <script src="{prefix}js/site.js" defer></script>
   {extra}
@@ -71,7 +84,10 @@ def page(section, title, description, body, project=None):
     <div class="wrap bar">
       {brand(prefix)}
       <nav id="navigation" aria-label="Main">{nav}</nav>
-      <a class="btn dark" href="{prefix}contact.html">Get in touch {out}</a>
+      <div class="nav-tools">
+        <button type="button" class="theme" hidden aria-label="Dark mode" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
+        <a class="btn dark" href="{prefix}contact.html">Get in touch {out}</a>
+      </div>
       <button class="toggle" hidden aria-label="Menu" aria-expanded="false" aria-controls="navigation">{icon('menu')}{icon('close')}</button>
     </div>
   </header>
@@ -92,13 +108,15 @@ def page(section, title, description, body, project=None):
     (ROOT/location).write_text(html,encoding='utf-8')
 
 def card(p, heading="h3"):
+    style = " featured" if heading == "h2" and p is projects[0] and len(projects) % 2 else ""
+    feature = f'<span class="feature-link">View project {arrow}</span>' if heading=="h2" else ""
     return f'''
-      <article class="card" data-group="{p.group}">
+      <article class="card{style}" data-group="{p.group}">
         <div class="frame"><img src="assets/covers/{p.image}.webp" width="1200" height="675" alt=""></div>
         <div class="card-copy">
           <span class="label">{p.category}</span>
-          <{heading}><a href="projects/{p.slug}.html">{p.title} {arrow}</a></{heading}>
-          <p>{p.summary}</p>
+          <{heading}><a href="projects/{p.slug}.html">{p.title} {out}</a></{heading}>
+          <p>{p.summary}</p>{feature}
         </div>
       </article>'''
 
@@ -111,8 +129,9 @@ def service_list(full=False):
         link = ''
         if project is not None:
             p = projects[project]
-            link = f'<a class="text-link" href="projects/{p.slug}.html">{p.title} {arrow}</a>'
-        num = f'<span class="label">{i+1:02d}</span>'
+            link = f'<a class="text-link" href="projects/{p.slug}.html">{p.title} {out}</a>'
+        symbol = ('network','chip','pcb','digital','wave','paper')[i]
+        num = f'<span class="service-icon">{icon(symbol)}</span>'
         if full:
             items += f'<article class="service" id="service-{i}">{num}<h2>{name}</h2><div><p>{description}</p><p class="tech">{stack}</p>{link}</div></article>'
         else:
@@ -126,34 +145,34 @@ page('Home','Naeem Ullah · Machine learning and embedded systems',
         <div class="hero-content">
           <div class="byline"><img src="assets/naeem.jpg" alt="" width="40" height="40"><strong>Naeem Ullah</strong><span>Electrical Engineer</span></div>
           <h1>Machine learning<br>meets <span>hardware.</span></h1>
-          <p>I build AI applications, signal processing tools, and embedded systems at Eigenbit Labs.</p>
+          <p>I build local AI assistants, radio signal classifiers, and embedded systems for connected devices.</p>
           <div class="actions">
             <a class="btn primary" href="projects.html">View projects {arrow}</a>
             <a class="btn secondary" href="{GITHUB}"><img src="assets/github.svg" width="20" height="20" alt=""> GitHub {out}</a>
           </div>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="grid-paper"></div>
-          <img src="assets/covers/chip.webp" fetchpriority="high" width="1200" height="1200" alt="">
+          <div class="grid-paper"></div><div class="traces"></div>
+          <div class="silicon"></div>
           <i></i><i></i><i></i><i></i>
         </div>
       </div>
     </section>
-    <section class="tint band" id="projects">
+    <section class="band" id="projects">
       <div class="wrap">
         <div class="heading"><h2>Selected projects</h2><a class="text-link" href="projects.html">View all projects {arrow}</a></div>
         <div class="cards">{''.join(card(p) for p in projects[:3])}</div>
       </div>
     </section>
     <section class="wrap band expertise" id="services">
-      <div><h2>What I do</h2><a class="text-link" href="services.html">Explore services {arrow}</a></div>
+      <div><h2>What I do</h2><p>I work on the software that interprets data and the hardware that collects it.</p><a class="text-link" href="services.html">Explore services {arrow}</a></div>
       <div class="disciplines">{service_list()}</div>
     </section>''')
 
 groups = [('all','All projects'), ('ai','AI &amp; ML'), ('digital','Digital design'), ('embedded','Embedded &amp; PCB')]
 buttons = ''.join(f'<button data-filter="{g}" aria-pressed="{"true" if g=="all" else "false"}">{label}</button>' for g,label in groups)
 page('Projects', 'Projects', 'Five independent engineering projects by Naeem Ullah, including source code, evaluation results, circuit layouts and diagrams.', f'''
-    {intro("Projects","My independent builds and experiments. Open a project to see how it works and what I tested.")}
+    {intro("Projects","Explore my independent work in AI and electronics, including the designs, code and test results.")}
     <section class="wrap gallery" aria-label="All projects">
       <div class="filters" role="group" aria-label="Filter by discipline" hidden>{buttons}</div>
       <div class="sr" role="status" id="result-count"></div>
@@ -177,22 +196,27 @@ for j,p in enumerate(projects):
       </div>
       <div class="case-body">
         <aside>
+          <div class="metric"><strong>{p.metric}</strong><p>{p.metric_description}</p></div>
           <h2 class="label">Project type</h2>
           <p>Independent {"prototype" if not p.repo else "project"}</p>
           <h2 class="label">Tools</h2><p>{p.stack}</p>
         </aside>
         <div>
-          <h2>{p.question}</h2>
+          <span class="label">Design</span><h2>{p.question}</h2>
           <p>{p.approach}</p>
           <figure>
             <a href="../assets/projects/{p.figure}" aria-label="Open full-size project figure"><img src="../assets/projects/{p.figure}" alt="{p.caption}"><span>View full size {icon("expand")}</span></a>
             <figcaption>{p.caption}</figcaption>
           </figure>
-          <h2>{p.finding}</h2>
+          <span class="label">Results</span><h2>{p.finding}</h2>
           <p>{p.details}</p>
         </div>
       </div>
-      <a class="next" href="{nxt.slug}.html"><span class="label">Next project</span>{nxt.title} {arrow}</a>
+      <dialog aria-label="Project figure" class="viewer">
+        <div class="viewer-bar"><span>{p.title}</span><button aria-label="Zoom in" class="zoom">{icon('expand')}{icon('minus')}</button><button aria-label="Close figure" class="dismiss">{icon('close')}</button></div>
+        <div class="pan" tabindex="0" role="region" aria-label="Scrollable image"><img src="../assets/projects/{p.figure}" loading="lazy" alt="{p.caption}"></div>
+      </dialog>
+      <a class="next" href="{nxt.slug}.html"><span class="label">Next project</span><img src="../assets/covers/{nxt.image}.webp" width="82" height="50" loading="lazy" alt="">{nxt.title} {arrow}</a>
     </article>''', p)
 
 steps = [
@@ -215,8 +239,9 @@ page('About','About Naeem Ullah','Electrical engineer and founder of Eigenbit La
       <div>
         <p class="label">About me</p>
         <h1>I’m Naeem Ullah<span>.</span></h1>
-        <p>I’m an electrical engineer and the person behind Eigenbit Labs. I’m pursuing a master’s in Information and Communication Engineering at Tianjin University, where I study how machine learning and language models can help wireless systems.</p>
+        <p>I’m the electrical engineer behind Eigenbit Labs. At Tianjin University, I study how machine learning and language models can improve wireless systems.</p>
         <p>I started with circuits and firmware. I designed circuit boards during an internship and built projects with FPGAs, ESP32 boards and Raspberry Pi computers. My software work now includes local AI assistants and reinforcement learning agents.</p>
+        <p class="degree">Master’s student in Information and Communication Engineering<br><strong>Tianjin University</strong></p>
         <div class="actions"><a class="btn primary" href="projects.html">View projects {arrow}</a><a class="text-link" href="{GITHUB}">GitHub {out}</a></div>
       </div>
     </section>

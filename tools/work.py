@@ -10,6 +10,8 @@ class Project:
     image: str
     summary: str
     stack: str
+    metric: str
+    metric_description: str
     question: str
     approach: str
     figure: str
@@ -21,20 +23,22 @@ class Project:
 projects = [
     Project(
         'radio-signal-classifier', 'Radio signal classifier', 'ai', 'Machine learning', 'radio',
-        'A neural network that identifies eight types of radio signals from raw samples.',
+        'A neural network that recognizes eight modulation types from raw radio samples.',
         'Python, PyTorch, scikit-learn',
+        '97.5%', 'Accuracy on synthetic signals at 10 to 20 dB',
         'Can a model learn to recognize a signal without handpicked features?',
         'I built a small 1D convolutional network that reads 256 pairs of in-phase and quadrature (I/Q) samples at a time. For comparison, I trained a second classifier using handpicked signal features and gradient boosting. Both methods saw the same test signals.',
         'radio-accuracy.png',
         'Accuracy across noise levels. The teal line tracks the neural network and the dashed line tracks the feature-based classifier.',
-        '97.5% accuracy at 10 to 20 dB',
-        'At that signal-to-noise ratio, the feature-based classifier reached 83%. Over the full range from −10 to 20 dB, the network scored 77.3% against 56%. The test set contained 25,600 synthetic examples. These results do not measure performance on real radio recordings.',
+        'How noise affects accuracy',
+        'At 10 to 20 dB, the neural network reached 97.5% accuracy and the feature-based classifier reached 83%. Over the full range from −10 to 20 dB, the network scored 77.3% against 56%. The test set contained 25,600 synthetic examples. These results do not measure performance on real radio recordings.',
         'radio-signal-classifier'
     ),
     Project(
         'docchat', 'DocChat', 'ai', 'LLM applications', 'doc',
-        'A local AI assistant that answers questions about your files and shows the source page.',
+        'A private AI assistant that answers questions with citations from your documents.',
         'Python, FastAPI, Ollama, RAG',
+        '74%', 'Correct citations across 23 answerable questions',
         'How do you check an AI answer without uploading a private document?',
         'I built a chat app that reads PDF, Word, text and Markdown files on your computer. It combines exact word search for names and part numbers with a search for similar meanings. A local language model uses the matching passages to answer. Clicking a citation opens the original passage beside the chat.',
         'docchat.png',
@@ -45,25 +49,27 @@ projects = [
     ),
     Project(
         'riscv-cpu', 'RISC-V CPU', 'digital', 'Digital design', 'cpu',
-        'Two 32-bit processor designs that run the same programs, one instruction at a time or in a five-stage pipeline.',
+        'A 32-bit processor with single-cycle and five-stage pipeline designs.',
         'SystemVerilog, Icarus Verilog, Python',
+        '20/20', 'Test programs passed on both cores in simulation',
         'How do you check that a pipeline gives the right answer?',
         'I built two versions of an RV32I processor using the same logic blocks. One completes each instruction in a single clock cycle. The other overlaps five stages of work. It passes results directly between stages, waits for loads when needed and clears instructions from the wrong path after a branch.',
         'riscv-pipeline.png',
         'The five-stage processor, from instruction fetch on the left to register write-back on the right.',
-        '20 programs passed on both cores',
+        'Checking against the reference model',
         'In simulation, I checked all 31 writable registers and the entire data memory against a Python reference model after each program. Both cores matched on all 20 programs. The pipeline took 1.18 to 1.49 cycles per instruction. Clock speed on physical hardware remains untested.',
         'riscv-cpu'
     ),
     Project(
         'greenhouse-monitor', 'Greenhouse monitor', 'embedded', 'Embedded systems', 'plant',
-        'A two-board control system that monitors growing conditions and switches a pump, fan and light.',
+        'A sensor network that controls irrigation, airflow and lighting in a greenhouse.',
         'C, STM32 HAL, ESP8266, Arduino, Blynk',
+        '42/42', 'Message parser tests passed on a computer',
         'What should the greenhouse do when a sensor link goes quiet?',
         'An ESP8266 reads temperature, humidity, soil moisture and light. It sends readings to a phone through Blynk and sends a message to the STM32 every two seconds. The STM32 updates its screen and switches three relays. If six seconds pass without valid data, it turns all outputs off.',
         'greenhouse-screen.png',
         'Three screen states drawn from the firmware layout. The final screen shows the loss of the serial link.',
-        '42 parser tests passed',
+        'Testing the serial link',
         'The STM32 firmware builds with Arm GCC. I tested the code that checks messages from the ESP8266 with 42 unit tests on a computer. The screen previews show how the firmware displays status. Full hardware testing is a separate step.',
         'greenhouse-monitor'
     ),
@@ -71,11 +77,12 @@ projects = [
         'charger-and-motor-controller', 'Charger and motor controller', 'embedded', 'PCB design', 'board',
         'Two circuit board prototypes for charging a 12 V battery and controlling a DC motor.',
         'Altium Designer, Proteus, ATmega328P, 555 timer',
+        '20–84%', 'Motor duty cycle range in simulation',
         'How do two different circuits control power?',
         'For the battery charger, I used an ATmega328P to switch off a relay when a 12 V battery reaches full charge. I transferred the layout onto copper and etched the board at home. For the motor controller, I used a 555 timer to vary the pulse width as the speed knob turns. Switches control the direction.',
         'pcb-boards.png',
         'Charger layout and 3D model above, toner transfer on copper and motor controller layout below.',
-        'A 20% to 84% duty cycle in simulation',
+        'Simulation and layout checks',
         'In Proteus, the motor control knob varied the fraction of time the output stayed on from 20% to 84%. The charger simulation also showed the relay cutting off at full charge. The motor controller layout passed Altium’s design rule check with no errors.'
     )
 ]

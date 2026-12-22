@@ -8,6 +8,8 @@ Naeem Ullah’s portfolio of independent machine learning, wireless and embedded
 
 Open `index.html` in a browser, or run `python3 -m http.server 3000` from the repository root and visit http://localhost:3000/. The clipboard button needs HTTPS or localhost. The email link also works without JavaScript.
 
+The theme follows the device setting until a visitor chooses light or dark mode from the header. The browser saves that choice locally. Select a project diagram to inspect it in a zoomable viewer. Escape closes the viewer.
+
 The HTML files are ready to publish on GitHub Pages from the repository root. All internal navigation and assets use relative paths. No server, API key, external font provider or build service is needed for hosting.
 
 ## Update the portfolio
@@ -20,4 +22,4 @@ Check the project filters, mobile menu, email link, project diagrams and the Abo
 
 ## Images and fonts
 
-The chip and project covers are illustrative artwork. The project pages use technical figures and screenshots from the actual projects, including [DocChat](https://github.com/Naeem5435/doc-chat). The radio cover is a procedural waveform. The chip, document, CPU, plant and circuit board covers are AI-generated illustrations. The portrait comes from the original portfolio. Geist and Geist Mono are bundled under the SIL Open Font License in `assets/fonts/`. The GitHub icon comes from Simple Icons.
+The chip and project covers are illustrative artwork. The project pages use technical figures and screenshots from the actual projects, including [DocChat](https://github.com/Naeem5435/doc-chat). The radio cover is a procedural waveform. The two chip illustrations, document, CPU, plant and circuit board covers are AI-generated illustrations. The portrait comes from the original portfolio. Geist and Geist Mono are bundled under the SIL Open Font License in `assets/fonts/`. The GitHub icon comes from Simple Icons.
