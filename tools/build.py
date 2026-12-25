@@ -66,6 +66,7 @@ def page(section, title, description, body, project=None):
     canonical = BASE + path
     if section == 'Home':
         extra += '<meta name="google-site-verification" content="n6IdxW-HWkrzYT8xGvTtJZIpUKVHettW61aMQkZJ9Yg" />\n  '
+        extra += '<meta name="google-site-verification" content="DeJibTPtGCbD3gYGyRh1dkGwY5o3t28yZsRBJd2nahE" />\n  '
         schema = {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
