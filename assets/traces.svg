@@ -16,4 +16,18 @@
  </defs>
  <g opacity=".56"><use href="#traces"/><use href="#traces" transform="translate(600 -12) scale(-1 1)"/></g>
  <use href="#pad"/><use href="#pad" transform="translate(600 -12) scale(-1 1)"/>
+ <style>
+   .signal { display: none }
+   @media (prefers-reduced-motion: no-preference) {
+     .signal { display: inline; stroke: #7545ff; stroke-width: 3; stroke-dasharray: 24 500; stroke-dashoffset: 24; animation: pulse 2s ease-out 2 }
+     .return { animation-delay: .65s; animation-direction: reverse }
+     @keyframes pulse {
+       0% { stroke-dashoffset: 24; opacity: 0 }
+       45% { opacity: 1 }
+       100% { stroke-dashoffset: -370; opacity: 0 }
+     }
+   }
+ </style>
+ <path class="signal" d="M215 250l-86-50v-31L8 99M168 366l-82 47H45l-34 20"/>
+ <path class="signal return" transform="translate(600 -12) scale(-1 1)" d="M208 256 73 178H14l-23-13M190 419 82 481H44l-110 63"/>
 </svg>

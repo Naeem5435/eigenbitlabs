@@ -1,11 +1,21 @@
 """Generate static pages. Run with python3 -B tools/build.py."""
+from argparse import ArgumentParser
 from html import escape
+import json
+from urllib.parse import urlsplit
 from pathlib import Path
 from work import projects, services
 
 ROOT = Path(__file__).resolve().parents[1]
 (ROOT / 'projects').mkdir(exist_ok=True)
-BASE = 'https://naeem5435.github.io/eigenbitlabs/'
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('--base-url', default='https://eigenbitlabs.nu817633.workers.dev/',
+                    help='Public HTTPS site URL, including any path prefix')
+BASE = parser.parse_args().base_url.rstrip('/') + '/'
+url = urlsplit(BASE)
+if url.scheme != 'https' or not url.hostname or url.username or url.query or url.fragment or any(c in BASE for c in '<>"& '):
+    parser.error('Expected an HTTPS site URL without credentials, query or fragment')
+urls = []
 MAIL = 'naeemullahullah29@gmail.com'
 GITHUB = 'https://github.com/Naeem5435'
 UPWORK = 'https://www.upwork.com/freelancers/~01ac975618ebd7babb'
@@ -14,7 +24,7 @@ PAGES = dict(Home='index.html', Projects='projects.html', Services='services.htm
 
 def icon(name):
     paths = dict(
-        arrow='M4 12h16m-7-7 7 7-7 7', out='M5 19 19 5M6 5h13v13',
+        down='M12 4v16m-7-7 7 7 7-7', arrow='M4 12h16m-7-7 7 7-7 7', out='M5 19 19 5M6 5h13v13',
         back='M20 12H4m7-7-7 7 7 7', minus='M5 12h14',
         moon='M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z',
         sun='M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
@@ -44,12 +54,29 @@ def page(section, title, description, body, project=None):
     cta = '' if section=='Contact' else f'''
     <section class="invite wrap">
       <div><h2>Have a project in mind?</h2><p>Tell me what you’re building and where you need help.</p></div>
-      <a class="btn primary" href="{prefix}contact.html">Get in touch {out}</a>
+      <a class="btn primary" href="{prefix}contact.html">Get in touch {arrow}</a>
     </section>'''
     extra = '<script src="js/pca.js" defer></script>' if section=='About' else ''
     title = escape(title) + ' | Eigenbit Labs'
     description = escape(description)
-    canonical = BASE + (location if section!='Home' else '')
+    # Cloudflare redirects .html URLs to their extensionless equivalents.
+    path = location if section != 'Home' else ''
+    if url.hostname.endswith(('.workers.dev', '.pages.dev')):
+        path = path.removesuffix('.html')
+    canonical = BASE + path
+    if section == 'Home':
+        schema = {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            'name': 'Eigenbit Labs',
+            'url': BASE,
+            'author': {
+                '@type': 'Person', 'name': 'Naeem Ullah',
+                'jobTitle': 'Electrical Engineer', 'sameAs': [GITHUB],
+            },
+        }
+        extra += f'<script type="application/ld+json">{json.dumps(schema)}</script>'
+    urls.append(canonical)
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -58,6 +85,7 @@ def page(section, title, description, body, project=None):
   <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
+  <meta property="og:site_name" content="Eigenbit Labs">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
@@ -86,7 +114,7 @@ def page(section, title, description, body, project=None):
       <nav id="navigation" aria-label="Main">{nav}</nav>
       <div class="nav-tools">
         <button type="button" class="theme" hidden aria-label="Dark mode" aria-pressed="false">{icon('moon')}{icon('sun')}</button>
-        <a class="btn dark" href="{prefix}contact.html">Get in touch {out}</a>
+        <a class="btn dark" href="{prefix}contact.html">Get in touch {arrow}</a>
       </div>
       <button class="toggle" hidden aria-label="Menu" aria-expanded="false" aria-controls="navigation">{icon('menu')}{icon('close')}</button>
     </div>
@@ -109,14 +137,15 @@ def page(section, title, description, body, project=None):
 
 def card(p, heading="h3"):
     style = " featured" if heading == "h2" and p is projects[0] and len(projects) % 2 else ""
-    feature = f'<span class="feature-link">View project {arrow}</span>' if heading=="h2" else ""
+    feature = f'<span class="feature-link">Read case study {arrow}</span>' if heading=="h2" else ""
     return f'''
       <article class="card{style}" data-group="{p.group}">
         <div class="frame"><img src="assets/covers/{p.image}.webp" width="1200" height="675" alt=""></div>
         <div class="card-copy">
           <span class="label">{p.category}</span>
-          <{heading}><a href="projects/{p.slug}.html">{p.title} {out}</a></{heading}>
-          <p>{p.summary}</p>{feature}
+          <{heading}><a href="projects/{p.slug}.html">{p.title} {arrow}</a></{heading}>
+          <p>{p.summary}</p>
+          <div class="evidence"><strong>{p.metric}</strong><span>{p.metric_description}</span></div>{feature}
         </div>
       </article>'''
 
@@ -129,11 +158,11 @@ def service_list(full=False):
         link = ''
         if project is not None:
             p = projects[project]
-            link = f'<a class="text-link" href="projects/{p.slug}.html">{p.title} {out}</a>'
+            link = f'<a class="text-link" href="projects/{p.slug}.html">{p.title} case study {arrow}</a>'
         symbol = ('network','chip','pcb','digital','wave','paper')[i]
         num = f'<span class="service-icon">{icon(symbol)}</span>'
         if full:
-            items += f'<article class="service" id="service-{i}">{num}<h2>{name}</h2><div><p>{description}</p><p class="tech">{stack}</p>{link}</div></article>'
+            items += f'<article class="service" id="service-{i}">{num}<h2>{name}</h2><div><p>{description}</p><ul class="tech" aria-label="Tools and topics">{''.join(f'<li>{item}</li>' for item in stack.split(', '))}</ul>{link}</div></article>'
         else:
             items += f'<a href="services.html#service-{i}">{num}{name}{arrow}</a>'
     return items
@@ -143,9 +172,9 @@ page('Home','Naeem Ullah · Machine learning and embedded systems',
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-content">
-          <div class="byline"><img src="assets/naeem.jpg" alt="" width="40" height="40"><strong>Naeem Ullah</strong><span>Electrical Engineer</span></div>
+          <a class="byline" href="about.html"><img src="assets/naeem.jpg" alt="" width="40" height="40"><strong>Naeem Ullah</strong><span>Electrical Engineer</span></a>
           <h1>Machine learning<br>meets <span>hardware.</span></h1>
-          <p>I build local AI assistants, radio signal classifiers, and embedded systems for connected devices.</p>
+          <p>I build AI assistants that run locally, train models to identify radio signals, and design embedded systems.</p>
           <div class="actions">
             <a class="btn primary" href="projects.html">View projects {arrow}</a>
             <a class="btn secondary" href="{GITHUB}"><img src="assets/github.svg" width="20" height="20" alt=""> GitHub {out}</a>
@@ -165,14 +194,14 @@ page('Home','Naeem Ullah · Machine learning and embedded systems',
       </div>
     </section>
     <section class="wrap band expertise" id="services">
-      <div><h2>What I do</h2><p>I work on the software that interprets data and the hardware that collects it.</p><a class="text-link" href="services.html">Explore services {arrow}</a></div>
+      <div><h2>Engineering services</h2><p>I can help you choose a model, design a circuit or test a working prototype.</p><a class="text-link" href="services.html">View services {arrow}</a></div>
       <div class="disciplines">{service_list()}</div>
     </section>''')
 
 groups = [('all','All projects'), ('ai','AI &amp; ML'), ('digital','Digital design'), ('embedded','Embedded &amp; PCB')]
 buttons = ''.join(f'<button data-filter="{g}" aria-pressed="{"true" if g=="all" else "false"}">{label}</button>' for g,label in groups)
 page('Projects', 'Projects', 'Five independent engineering projects by Naeem Ullah, including source code, evaluation results, circuit layouts and diagrams.', f'''
-    {intro("Projects","Explore my independent work in AI and electronics, including the designs, code and test results.")}
+    {intro("Projects","Five engineering case studies with design decisions, test results and limitations.")}
     <section class="wrap gallery" aria-label="All projects">
       <div class="filters" role="group" aria-label="Filter by discipline" hidden>{buttons}</div>
       <div class="sr" role="status" id="result-count"></div>
@@ -181,7 +210,7 @@ page('Projects', 'Projects', 'Five independent engineering projects by Naeem Ull
 
 for j,p in enumerate(projects):
     nxt = projects[(j+1)%len(projects)]
-    source = f'<a class="btn dark" href="{GITHUB}/{p.repo}">View on GitHub {out}</a>' if p.repo else ''
+    source = f'<a class="btn secondary" href="{GITHUB}/{p.repo}">View on GitHub {out}</a>' if p.repo else ''
     page('Projects',p.title, p.summary, f'''
     <article class="wrap case">
       <a class="back-link" href="../projects.html">{icon("back")} All projects</a>
@@ -190,7 +219,7 @@ for j,p in enumerate(projects):
           <div class="label">{p.category}</div>
           <h1>{p.title}</h1>
           <p>{p.summary}</p>
-          {source}
+          <div class="actions"><a class="btn primary" href="#results">Test results {icon("down")}</a>{source}</div>
         </div>
         <img src="../assets/covers/{p.image}.webp" width="1200" height="675" alt="">
       </div>
@@ -205,10 +234,10 @@ for j,p in enumerate(projects):
           <span class="label">Design</span><h2>{p.question}</h2>
           <p>{p.approach}</p>
           <figure>
-            <a href="../assets/projects/{p.figure}" aria-label="Open full-size project figure"><img src="../assets/projects/{p.figure}" alt="{p.caption}"><span>View full size {icon("expand")}</span></a>
+            <a href="../assets/projects/{p.figure}" aria-label="Open full-size project figure"><img loading="lazy" src="../assets/projects/{p.figure}" width="{p.size[0]}" height="{p.size[1]}" alt="{p.caption}"><span>View full size {icon("expand")}</span></a>
             <figcaption>{p.caption}</figcaption>
           </figure>
-          <span class="label">Results</span><h2>{p.finding}</h2>
+          <span id="results" class="label">Results</span><h2>{p.finding}</h2>
           <p>{p.details}</p>
         </div>
       </div>
@@ -226,7 +255,7 @@ steps = [
     ('Handover', 'You get the source files, a setup guide and a call to walk through the work together.')
 ]
 page('Services','Engineering services','Machine learning, local AI applications, embedded firmware, PCB layouts, FPGA verification and wireless simulation.',f'''
-    {intro("Services","I work directly with you on software and electronics, from the first experiment to the final handover.")}
+    {intro("Services","Work directly with me on a prototype, a model evaluation or a hardware design review.")}
     <section class="service-list wrap" aria-label="Engineering services">{service_list(True)}</section>
     <section class="tint band" id="process">
       <div class="wrap"><h2>How we’ll work together</h2>
@@ -259,12 +288,12 @@ page('Contact','Get in touch','Contact Naeem Ullah by email, Upwork or Fiverr to
     <section class="wrap contact">
       <div>
         <h1>Get in touch<span>.</span></h1>
-        <p>What are you building? Send me your goal, any data or hardware you’re working with, and your timeline. I’ll reply with questions or a proposed plan.</p>
+        <p>Tell me what you’re building, which data or hardware you have, and when you need it. I’ll reply with questions or a proposed plan.</p>
         <div class="mail"><a href="mailto:{MAIL}">{MAIL}</a>
           <button type="button" hidden id="copy" aria-label="Copy email address" title="Copy email address">{icon("copy")}{icon("check")}</button>
           <span role="status" id="copy-status"></span>
         </div>
-        <a class="btn primary" href="mailto:{MAIL}">Write an email {out}</a>
+        <a class="btn primary" href="mailto:{MAIL}?subject=Engineering%20project%20inquiry">Email Naeem {out}</a>
       </div>
       <aside>
         <div class="byline"><img src="assets/naeem.jpg" alt="" width="44" height="44"><strong>Naeem Ullah</strong></div>
@@ -273,3 +302,12 @@ page('Contact','Get in touch','Contact Naeem Ullah by email, Upwork or Fiverr to
         <a href="{GITHUB}">See my GitHub {out}</a>
       </aside>
     </section>''')
+
+entries = ''.join(f'  <url><loc>{escape(url)}</loc></url>\n' for url in urls)
+(ROOT / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + entries + '</urlset>\n', encoding='utf-8')
+
+(ROOT / 'robots.txt').write_text(
+    f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')

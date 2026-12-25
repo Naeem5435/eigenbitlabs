@@ -23,3 +23,22 @@ Check the project filters, mobile menu, email link, project diagrams and the Abo
 ## Images and fonts
 
 The chip and project covers are illustrative artwork. The project pages use technical figures and screenshots from the actual projects, including [DocChat](https://github.com/Naeem5435/doc-chat). The radio cover is a procedural waveform. The two chip illustrations, document, CPU, plant and circuit board covers are AI-generated illustrations. The portrait comes from the original portfolio. Geist and Geist Mono are bundled under the SIL Open Font License in `assets/fonts/`. The GitHub icon comes from Simple Icons.
+
+## Use a standalone domain
+
+The default search and sharing address is https://eigenbitlabs.nu817633.workers.dev/. To use your own address, keep the same files and choose one hosting option.
+
+- **GitHub Pages** — Verify the domain with GitHub first. In the repository’s Settings → Pages, save your custom domain. Configure the DNS records at your domain provider following [GitHub’s instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). For a www subdomain, the CNAME target is `naeem5435.github.io` with no path. Enable HTTPS once the certificate is ready. Preserve the CNAME file GitHub creates when using branch publishing.
+- **Another static host** — Upload the contents of the website ZIP to the public directory with index.html at its root. Connect your domain and enable HTTPS using that host’s instructions.
+
+For either option, replace the example address below with your actual site address and run the command in the source folder. Publish the regenerated HTML and sitemap together. Repeat the command with the same address for future builds. Omitting the flag restores the default address. Include robots.txt in each deployment.
+
+```sh
+python3 -B tools/build.py --base-url https://www.example.com/
+```
+
+Open the homepage, a nested project, the email link and /sitemap.xml at the new address. The email button opens the visitor’s email app. Setting up a custom email mailbox is separate from connecting the domain.
+
+## Local viewing
+
+Extract the entire website ZIP before opening index.html. If the browser restricts local files, run the local server command above. All portfolio content, fonts and illustrations are included. External project repositories and freelance profiles need internet access.
