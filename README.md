@@ -2,7 +2,7 @@
 
 Naeem Ullah’s portfolio of independent machine learning, wireless and embedded engineering projects.
 
-[Portfolio](https://naeem5435.github.io/eigenbitlabs/) · [Projects](https://naeem5435.github.io/eigenbitlabs/projects.html)
+[Portfolio](https://eigenbitlabs.pages.dev/) · [Projects](https://eigenbitlabs.pages.dev/projects)
 
 ## View the site
 
@@ -26,7 +26,7 @@ The chip and project covers are illustrative artwork. The project pages use tech
 
 ## Use a standalone domain
 
-The default search and sharing address is https://eigenbitlabs.nu817633.workers.dev/. To use your own address, keep the same files and choose one hosting option.
+The default search and sharing address is https://eigenbitlabs.pages.dev/. To use your own address, keep the same files and choose one hosting option.
 
 - **GitHub Pages** — Verify the domain with GitHub first. In the repository’s Settings → Pages, save your custom domain. Configure the DNS records at your domain provider following [GitHub’s instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). For a www subdomain, the CNAME target is `naeem5435.github.io` with no path. Enable HTTPS once the certificate is ready. Preserve the CNAME file GitHub creates when using branch publishing.
 - **Another static host** — Upload the contents of the website ZIP to the public directory with index.html at its root. Connect your domain and enable HTTPS using that host’s instructions.

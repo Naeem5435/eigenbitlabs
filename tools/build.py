@@ -9,7 +9,7 @@ from work import projects, services
 ROOT = Path(__file__).resolve().parents[1]
 (ROOT / 'projects').mkdir(exist_ok=True)
 parser = ArgumentParser(description=__doc__)
-parser.add_argument('--base-url', default='https://eigenbitlabs.nu817633.workers.dev/',
+parser.add_argument('--base-url', default='https://eigenbitlabs.pages.dev/',
                     help='Public HTTPS site URL, including any path prefix')
 BASE = parser.parse_args().base_url.rstrip('/') + '/'
 url = urlsplit(BASE)

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eigenbitlabs.nu817633.workers.dev/sitemap.xml
+Sitemap: https://eigenbitlabs.pages.dev/sitemap.xml
